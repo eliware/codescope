@@ -70,8 +70,7 @@ Read [AGENTS.md](AGENTS.md) for repository instructions.
 
 ## Testing
 
-Run `npm test` for aggregate validation.
-CodeScope does not run tests in a reviewed repository.
+Run `npm test` to validate CodeScope.
 
 ## Troubleshooting
 
@@ -94,13 +93,57 @@ Read [Operations and data](docs/operations.md) for context selection, request be
 
 ## Commands
 
+Use the `all` profile to request findings across the supplied repository content.
+Use `review <profile>` to request a focused inspection.
+Use `suggest <profile>` to request improvement ideas.
+Use `refactor` to request refactoring guidance.
+Use `conventions` to find differences from applicable Eliware Test conventions.
+Use `prompt <text>` to send a custom request with the `all` repository context.
+
+```text
+codescope [options] <profile>
+codescope review <profile> [options]
+codescope suggest <profile> [options]
+codescope refactor [options]
+codescope conventions [options]
+codescope prompt <text> [options]
+```
+
 Use `codescope --help` to print the setup guide.
-Read the [command guide](docs/commands.md) for command behavior, options, arguments, defaults, and examples.
+Use `codescope --version` to print the package version.
+
+Use `--add <text>` to append request instructions.
+Use `--model <name>` to select a supported model.
+Use `--effort <level>` to set the reasoning level.
+
+Use `--usage` to report token counts and estimated cost after a live request.
+Use `--dry-run` with `--usage` to count input tokens without requesting a response.
+
+Use `--debug-request` to print request and response data to standard error.
+Use `--web-search` to enable web lookup for one request.
+
+The default model is `gpt-6-luna`.
+The default reasoning level is `none`.
+Web lookup is off by default.
+The `prompt`, `refactor`, and `conventions` commands do not support `--usage` or `--dry-run`.
+Read the [command guide](docs/commands.md) for profile names, option rules, and examples.
 
 ## Exit codes
 
-Reported issues do not change the command exit code.
-Read the [command guide](docs/commands.md#exit-codes) for all exit codes.
+CodeScope returns `0` when a request completes.
+Reported issues and verdicts do not change this code.
+
+| Code  | Meaning                                        |
+| ----- | ---------------------------------------------- |
+| `0`   | The command completed.                         |
+| `2`   | The command or option syntax is invalid.       |
+| `3`   | The API token or its configuration is invalid. |
+| `4`   | CodeScope cannot read or use the input.        |
+| `5`   | The provider request failed.                   |
+| `6`   | The provider response is invalid.              |
+| `124` | The request timed out.                         |
+| `130` | The user stopped the command with SIGINT.      |
+| `143` | The system stopped the command with SIGTERM.   |
 
 ## Support
 
