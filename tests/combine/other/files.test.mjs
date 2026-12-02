@@ -1,5 +1,6 @@
 import describeOtherFiles from "../../../src/combine/other/files.mjs";
 import formatInventorySection from "../../../src/combine/inventory/format/section.mjs";
+import collectInventorySection from "../../../src/combine/inventory-section.mjs";
 import { jest } from "@jest/globals";
 
 const regular = async () => ({ isSymbolicLink: () => false, isFile: () => true });
@@ -130,4 +131,22 @@ test("keeps later compact inventory entries after a larger entry cannot fit", as
   });
   expect(read).toHaveBeenCalledTimes(3);
   expect(result).toEqual({ entries: [first, last], totalEntries: 3 });
+});
+
+test("counts skipped entries when later compact entries fit the inventory budget", async () => {
+  const first = "a.txt | text | 1 lines | 5 bytes";
+  const last = "c.txt | text | 1 lines | 1 bytes";
+  const maxChars = formatInventorySection([first, last], Infinity, 3).length;
+  const section = await collectInventorySection("repo", ["a.txt", "b.txt", "c.txt"], {
+    inspectFile: regular,
+    readOtherFileContents: async (file) => ({
+      data: file.endsWith("a.txt") ? "first" : file.endsWith("b.txt") ? "x".repeat(200) : "c",
+      truncated: false,
+    }),
+    maxChars,
+  });
+
+  expect(section).toContain(first);
+  expect(section).toContain(last);
+  expect(section).toContain("inventory truncated: 1 entries omitted");
 });

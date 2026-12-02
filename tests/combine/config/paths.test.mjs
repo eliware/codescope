@@ -39,6 +39,7 @@ test("ignores unrelated inventory entries", () => {
 test("preserves literal backslashes in POSIX inventory filenames", () => {
   expect(selectConfigFiles([".github\\settings.cfg"], "linux")).toEqual([]);
   expect(resolveConfigPath("/repo", ".github\\ci.cfg", "linux")).toBe("/repo/.github\\ci.cfg");
+  expect(resolveConfigPath("/repo", "..\\outside.cfg", "linux")).toBe("/repo/..\\outside.cfg");
 });
 
 test("classifies Windows inventory paths by their owning content section", () => {

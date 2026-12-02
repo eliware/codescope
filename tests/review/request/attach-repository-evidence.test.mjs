@@ -15,6 +15,27 @@ test("replaces the repository placeholder with framed evidence", () => {
   expect(request.input[0].content[0].text).toContain("general.yaml rules");
 });
 
+test("adds applicable conventions when replacing the repository placeholder", () => {
+  const request = { input: [developer("Review: <combine-mjs here>")] };
+  attachRepositoryEvidence(
+    request,
+    `SOURCE\n${frameTestSpecPromptContext("This repo follows general.\n\ngeneral conventions:\nConvention file: general-semantic.yaml\nDo:\n- Keep it simple.")}`,
+  );
+  expect(request.input[0].content[0].text).toContain(
+    "Applicable Eliware Test conventions for this repository:",
+  );
+  expect(request.input[0].content[0].text).toContain("Keep it simple.");
+});
+
+test("does not add an empty convention block when no conventions apply", () => {
+  const request = { input: [developer("Review: <combine-mjs here>")] };
+  attachRepositoryEvidence(request, "SOURCE");
+  expect(request.input[0].content[0].text).toContain("SOURCE");
+  expect(request.input[0].content[0].text).not.toContain(
+    "Applicable Eliware Test conventions for this repository:",
+  );
+});
+
 test("places labeled convention records in the developer instructions", () => {
   const request = {
     input: [
@@ -101,6 +122,20 @@ test("keeps implicit caching and marks stable developer context", () => {
   };
   attachRepositoryEvidence(request, "SOURCE");
   expect(request.prompt_cache_options).toBeUndefined();
+  expect(request.input[0].content[0].prompt_cache_breakpoint).toEqual({ mode: "explicit" });
+  expect(request.input[1].content[0].prompt_cache_breakpoint).toBeUndefined();
+});
+
+test("marks unified review developer context when automatic tool choice selects it", () => {
+  const request = {
+    tools: [{ type: "function", name: "submit_unified_review" }],
+    tool_choice: "auto",
+    input: [
+      developer(defaultDeveloperText),
+      { role: "user", content: [{ type: "input_text", text: "review" }] },
+    ],
+  };
+  attachRepositoryEvidence(request, "SOURCE");
   expect(request.input[0].content[0].prompt_cache_breakpoint).toEqual({ mode: "explicit" });
   expect(request.input[1].content[0].prompt_cache_breakpoint).toBeUndefined();
 });

@@ -64,7 +64,7 @@ test("waits for drain after a backpressured write callback completes", async () 
   await expect(pending).resolves.toEqual({ written: 17 });
 });
 
-test("completes when drain fires synchronously during a backpressured write", async () => {
+test("waits for a post-write drain when one fires synchronously during the write", async () => {
   const stdout = new EventEmitter();
   stdout.write = (_value, callback) => {
     stdout.emit("drain");
@@ -72,7 +72,15 @@ test("completes when drain fires synchronously during a backpressured write", as
     return false;
   };
 
-  await expect(createDefaultWriter(stdout)("provider response")).resolves.toEqual({ written: 17 });
+  const pending = createDefaultWriter(stdout)("provider response");
+  let settled = false;
+  pending.then(() => {
+    settled = true;
+  });
+  await Promise.resolve();
+  expect(settled).toBe(false);
+  stdout.emit("drain");
+  await expect(pending).resolves.toEqual({ written: 17 });
 });
 
 test("rejects stream errors while waiting for backpressure to drain", async () => {

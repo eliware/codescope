@@ -22,7 +22,8 @@ function selectTestSpecFiles(discoveredFiles, applicability) {
 }
 
 function isSemanticFile(file) {
-  return !file.includes("/") && file.endsWith("-semantic.yaml");
+  const normalized = normalizeSeparators(file);
+  return !normalized.includes("/") && normalized.endsWith("-semantic.yaml");
 }
 
 function normalizeSeparators(file) {

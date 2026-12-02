@@ -16,6 +16,7 @@ test("selects package-applied semantic specs and reports missing profiles", () =
         "general-deterministic.yaml",
         "private-semantic.yaml",
         "nested/profile-semantic.yaml",
+        "nested\\profile-semantic.yaml",
         "README.md",
       ],
       applicability,

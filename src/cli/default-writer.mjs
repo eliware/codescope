@@ -19,7 +19,6 @@ function createWriter(stdout) {
       let callbackComplete = false;
       let callbackError;
       let waitingForDrain = false;
-      let drainSeen = false;
       let writeReturned = false;
       let settled = false;
 
@@ -45,7 +44,7 @@ function createWriter(stdout) {
         resolve({ written: value.length });
       };
       const onDrain = () => {
-        drainSeen = true;
+        if (!writeReturned) return;
         waitingForDrain = false;
         complete();
       };
@@ -61,7 +60,7 @@ function createWriter(stdout) {
           complete();
         });
         writeReturned = true;
-        waitingForDrain = accepted === false && !drainSeen;
+        waitingForDrain = accepted === false;
         complete();
       } catch (cause) {
         fail(cause);

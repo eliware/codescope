@@ -48,6 +48,28 @@ test("accepts shared options before or after the command", () => {
   expect(() => parseArgs(["--debug-request", "all", "--debug-request"])).toThrow(/Only one/);
 });
 
+test("preserves additions before and after grouped profile names", () => {
+  expect(parseArgs(["review", "--add", "before", "all", "--add=after"])).toMatchObject({
+    command: "analyze-all",
+    add: ["before", "after"],
+  });
+  expect(parseArgs(["suggest", "architecture", "--add", "focus reliability"])).toMatchObject({
+    command: "analyze-architecture",
+    add: ["focus reliability"],
+  });
+});
+
+test.each(["--help", "--version"])(
+  "accepts grouped profile metadata options with shared options",
+  (option) => {
+    expect(parseArgs(["review", "all", option, "--effort=low"])).toMatchObject({
+      command: "analyze-all",
+      option,
+      effort: "low",
+    });
+  },
+);
+
 test("parses a command with options on both sides of its name", () => {
   expect(parseArgs(["--effort=low", "all", "--dry-run"])).toMatchObject({
     command: "analyze-all",
@@ -78,9 +100,18 @@ test("rejects usage and dry-run options for plain-text profile commands", () => 
     ["conventions", "--usage"],
     ["conventions", "--dry-run"],
     ["refactor", "--usage"],
+    ["refactor", "--dry-run"],
     ["review", "conventions", "--dry-run"],
+    ["review", "refactor", "--dry-run"],
   ])
     expect(() => parseArgs(args)).toThrow(
       "Options --usage and --dry-run are not valid for plain-text commands",
     );
+});
+
+test.each([
+  ["prompt", "question", "--dry-run"],
+  ["--dry-run", "prompt", "question"],
+])("rejects dry-run on custom prompts in every option position", (...args) => {
+  expect(() => parseArgs(args)).toThrow("Usage: codescope prompt <prompt text>");
 });
