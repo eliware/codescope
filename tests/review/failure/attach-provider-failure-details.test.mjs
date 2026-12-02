@@ -1,5 +1,4 @@
 import attachProviderFailureDetails from "../../../src/review/failure/attach-provider-failure-details.mjs";
-import { ResponsesError } from "@eliware/openai";
 
 test("attaches provider error details", () => {
   const failure = new Error("request failed");
@@ -19,7 +18,7 @@ test("omits absent provider metadata", () => {
 
 test("copies normalized provider error details", () => {
   const failure = new Error("request failed");
-  const cause = new ResponsesError("provider failed", {
+  const cause = {
     event: {
       type: "error",
       request_id: "req_1",
@@ -30,7 +29,7 @@ test("copies normalized provider error details", () => {
         param: "model",
       },
     },
-  });
+  };
 
   expect(attachProviderFailureDetails(failure, { cause })).toMatchObject({
     code: "invalid_request",

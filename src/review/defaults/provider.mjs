@@ -1,7 +1,7 @@
-import { createOpenAI } from "@eliware/openai";
+import OpenAI from "openai";
 
 function createProviderDefaults() {
-  return { createClient: createOpenAI };
+  return { createClient: (options) => new OpenAI(options) };
 }
 
 export { createProviderDefaults as default };

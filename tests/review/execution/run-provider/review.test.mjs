@@ -12,7 +12,8 @@ test("preserves finding review reasoning and logs one request and response", asy
         responses: {
           create: async (request) => {
             requests.push(structuredClone(request));
-            return {
+            const response = {
+              id: "resp_1",
               output: [
                 {
                   type: "function_call",
@@ -20,6 +21,11 @@ test("preserves finding review reasoning and logs one request and response", asy
                   arguments: `result ${requests.length}`,
                 },
               ],
+            };
+            return {
+              async *[Symbol.asyncIterator]() {
+                yield { type: "response.completed", response };
+              },
             };
           },
         },
@@ -40,6 +46,7 @@ test("preserves finding review reasoning and logs one request and response", asy
   expect(requests).toHaveLength(1);
   expect(debug.filter((line) => line.startsWith("---"))).toEqual([
     "--- REVIEW REQUEST ---",
+    "--- RESPONSE EVENTS ---",
     "--- REVIEW RESPONSE ---",
   ]);
 });
@@ -168,7 +175,18 @@ test("debugs the request and response for a single custom-prompt request", async
   console.error = (value) => debug.push(value);
   try {
     await runProviderSession({
-      client: { responses: { create: async () => ({ output_text: "answer" }) } },
+      client: {
+        responses: {
+          create: async () => ({
+            async *[Symbol.asyncIterator]() {
+              yield {
+                type: "response.completed",
+                response: { output_text: "answer" },
+              };
+            },
+          }),
+        },
+      },
       request: {
         model: "gpt-5.6-sol",
         input: [],
@@ -180,9 +198,9 @@ test("debugs the request and response for a single custom-prompt request", async
   } finally {
     console.error = originalError;
   }
-  expect(debug).toHaveLength(2);
+  expect(debug).toHaveLength(4);
   expect(debug[0]).toContain('"type": "web_search"');
-  expect(debug[1]).toContain("answer");
+  expect(debug[3]).toContain("answer");
 });
 
 test("attaches malformed responses to errors", async () => {

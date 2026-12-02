@@ -26,7 +26,7 @@ CodeScope sends only `OPENAI_API_TOKEN` as a credential.
 
 ## Command values
 
-Use `--model` to select a model from the installed `@eliware/openai` pricing catalog.
+Use `--model` to select a model from the built-in CodeScope pricing catalog.
 Use `--effort` to set the reasoning level.
 The default model is `gpt-6-luna`.
 The default reasoning level is `none`.

@@ -1,4 +1,4 @@
-import { calculateUsageCost } from "@eliware/openai";
+import calculateUsageCost from "../../pricing/calculate-usage/cost.mjs";
 
 function createDryRunOutput(inputTokens, { model, usage }) {
   const output = { model, estimated_input_tokens: inputTokens };

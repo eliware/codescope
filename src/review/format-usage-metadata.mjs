@@ -1,4 +1,4 @@
-import { calculateUsageCostBreakdown } from "@eliware/openai";
+import calculateUsageCostBreakdown from "../pricing/calculate-usage/cost-breakdown.mjs";
 
 function formatUsageMetadata(response, model, label = "Request") {
   try {

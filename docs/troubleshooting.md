@@ -16,7 +16,7 @@ Do not edit the file while CodeScope reads it.
 
 ## Unsupported model or reasoning level
 
-Use a model from the installed `@eliware/openai` pricing catalog.
+Use a model from the built-in CodeScope pricing catalog.
 Use `none`, `low`, `medium`, `high`, `xhigh`, or `max` for `--effort`.
 Read the [command guide](commands.md#options) for defaults and option syntax.
 

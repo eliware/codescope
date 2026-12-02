@@ -103,7 +103,7 @@ Custom prompts do not support `--usage` or `--dry-run`.
 
 Use these options with supported commands:
 
-- `--model <name>` selects a model in the installed `@eliware/openai` pricing catalog.
+- `--model <name>` selects a model in the built-in CodeScope pricing catalog.
 - `--effort <level>` sets the reasoning level.
 - `--usage` prints provider token counts and calculated cost after a live request.
 - `--dry-run` counts input tokens without requesting a model response.

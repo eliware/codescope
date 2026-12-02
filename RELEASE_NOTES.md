@@ -6,6 +6,7 @@
 
 - Set the CodeScope package version to 16.0.0.
 - Update @eliware/common and @eliware/test to 16.0.0.
+- Replace @eliware/openai with the official OpenAI SDK and move model pricing into CodeScope.
 - Refactor implementation modules to export one default method each.
 - Refresh the lockfile with updated compatible package versions.
 

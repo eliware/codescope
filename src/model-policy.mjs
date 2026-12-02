@@ -1,4 +1,4 @@
-import { API_PRICING } from "@eliware/openai";
+import API_PRICING from "./pricing/catalog.mjs";
 
 const MODELS = Object.keys(API_PRICING);
 
