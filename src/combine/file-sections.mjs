@@ -1,10 +1,10 @@
 import path from "node:path";
-import { formatSourceSection } from "./section/format.mjs";
-import { readSourceFile } from "./read/file.mjs";
-import { assertWithinLimit } from "./assert-within-limit.mjs";
-import { readBatches } from "./batches.mjs";
+import formatSourceSection from "./section/format.mjs";
+import readSourceFile from "./read/file.mjs";
+import assertWithinLimit from "./assert-within-limit.mjs";
+import readBatches from "./batches.mjs";
 
-export async function combineFileSections(root, files, options) {
+async function combineFileSections(root, files, options) {
   const { maxChars, readFileContents, inspectFile, validateSymlinks } = options;
   const rootPath = path.resolve(root);
   const sections = await readBatches(files, {
@@ -24,3 +24,5 @@ export async function combineFileSections(root, files, options) {
   });
   return sections.join("\n");
 }
+
+export { combineFileSections as default };

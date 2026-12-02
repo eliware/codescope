@@ -1,12 +1,12 @@
 import path from "node:path";
-import { isIncludedContent } from "./policy.mjs";
-import { readBatches } from "../batches.mjs";
-import { readInventoryEntry } from "../inventory/read/entry.mjs";
-import { selectInventoryFiles } from "../inventory/paths.mjs";
-import { validateInventoryOptions } from "../inventory/validate/options.mjs";
-import { formatInventorySectionResult } from "../inventory/format/section.mjs";
+import isIncludedContent from "./policy.mjs";
+import readBatches from "../batches.mjs";
+import readInventoryEntry from "../inventory/read/entry.mjs";
+import selectInventoryFiles from "../inventory/select-inventory-files.mjs";
+import validateInventoryOptions from "../inventory/validate/options.mjs";
+import formatInventorySectionResult from "../inventory/format/inventory-section-result.mjs";
 
-export async function describeOtherFiles(
+async function describeOtherFiles(
   root,
   inventory,
   {
@@ -45,3 +45,5 @@ export async function describeOtherFiles(
   const entries = await readBatches(paths, { batchSize: concurrency, maxChars: Infinity, read });
   return { entries: entries.filter(Boolean), totalEntries: paths.length };
 }
+
+export { describeOtherFiles as default };

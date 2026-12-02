@@ -1,4 +1,4 @@
-import { collectSourceSections } from "../../src/combine/source-sections.mjs";
+import collectSourceSections from "../../src/combine/source-sections.mjs";
 
 test("collects source sections", async () => {
   const result = await collectSourceSections("repo", {

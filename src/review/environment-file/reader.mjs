@@ -1,4 +1,4 @@
-import { readEnvironmentContent } from "./read-content.mjs";
+import readEnvironmentContent from "./read-content.mjs";
 
 function readError(envFile, message, cause) {
   return new Error(
@@ -7,7 +7,7 @@ function readError(envFile, message, cause) {
   );
 }
 
-export async function readEnvironmentFile({ envFile, openEnvFile }) {
+async function readEnvironmentFile({ envFile, openEnvFile }) {
   let handle;
   let reportedError;
   let envText;
@@ -32,3 +32,5 @@ export async function readEnvironmentFile({ envFile, openEnvFile }) {
   if (closeError) throw readError(envFile, "Cannot close", closeError);
   return envText;
 }
+
+export { readEnvironmentFile as default };

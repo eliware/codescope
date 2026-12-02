@@ -1,4 +1,4 @@
-export function classifyEntry(entry, relativeDirectory) {
+function classifyEntry(entry, relativeDirectory) {
   const location = relativeDirectory || ".";
   try {
     if (typeof entry.isSymbolicLink === "function" && entry.isSymbolicLink()) return { skip: true };
@@ -15,3 +15,5 @@ export function classifyEntry(entry, relativeDirectory) {
     );
   }
 }
+
+export { classifyEntry as default };

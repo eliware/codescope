@@ -1,8 +1,8 @@
-import { runDrySession } from "../execution/run/dry-review.mjs";
-import { runProviderAndWrite } from "../execution/run-provider/and-write.mjs";
-import { throwSessionFailure } from "../review/failure.mjs";
+import runDrySession from "../execution/run/dry-review.mjs";
+import runProviderAndWrite from "../execution/run-provider/and-write.mjs";
+import throwSessionFailure from "../review/failure.mjs";
 
-export async function runReviewSession({
+async function runReviewSession({
   client,
   request,
   signal,
@@ -30,3 +30,5 @@ export async function runReviewSession({
     return throwSessionFailure({ cause });
   }
 }
+
+export { runReviewSession as default };

@@ -1,4 +1,5 @@
-import { fillPrompt, readPrompt } from "../../../src/profiles/prompt-sources/read-content.mjs";
+import fillPrompt from "../../../src/profiles/prompt-sources/fill-prompt.mjs";
+import readPrompt from "../../../src/profiles/prompt-sources/read-content.mjs";
 
 test("reads prompt text from Markdown files", () => {
   expect(readPrompt("boundary-content.md")).toContain("{{CONTENT}}");

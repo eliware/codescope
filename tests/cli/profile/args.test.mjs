@@ -1,4 +1,4 @@
-import { parseProfileArgs } from "../../../src/cli/profile/args.mjs";
+import parseProfileArgs from "../../../src/cli/profile/args.mjs";
 
 test("parses direct profile options", () => {
   expect(parseProfileArgs("all", ["--usage"])).toEqual({

@@ -1,4 +1,4 @@
-export function joinCombinedSections(sections, maxChars = Number.POSITIVE_INFINITY) {
+function joinCombinedSections(sections, maxChars = Number.POSITIVE_INFINITY) {
   const included = [];
   let length = 0;
   for (const section of sections) {
@@ -10,3 +10,5 @@ export function joinCombinedSections(sections, maxChars = Number.POSITIVE_INFINI
   }
   return included.join("\n");
 }
+
+export { joinCombinedSections as default };

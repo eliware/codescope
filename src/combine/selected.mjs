@@ -1,10 +1,10 @@
-import { collectMetadataSections } from "./metadata-sections.mjs";
-import { collectInventorySection } from "./inventory-section.mjs";
-import { findFiles } from "../find/files.mjs";
-import { joinCombinedSections } from "./combined-source.mjs";
-import { validateCombineOptions } from "./policies.mjs";
-import { createSectionBudget } from "./section/budget.mjs";
-import { readSelectedSections } from "./selected/read-sections.mjs";
+import collectMetadataSections from "./metadata-sections.mjs";
+import collectInventorySection from "./inventory-section.mjs";
+import findFiles from "../find/files.mjs";
+import joinCombinedSections from "./combined-source.mjs";
+import validateCombineOptions from "./policies.mjs";
+import createSectionBudget from "./section/budget.mjs";
+import readSelectedSections from "./selected/read-sections.mjs";
 
 const DEFAULT_SELECTED_OPTIONS = {
   concurrency: 16,
@@ -12,7 +12,7 @@ const DEFAULT_SELECTED_OPTIONS = {
   platform: process.platform,
 };
 
-export async function combineSelectedFiles(
+async function combineSelectedFiles(
   root,
   { implementation = false, tests = false, docs = false, ...options } = {},
 ) {
@@ -47,3 +47,5 @@ export async function combineSelectedFiles(
   );
   return joinCombinedSections(parts, normalizedOptions.maxChars);
 }
+
+export { combineSelectedFiles as default };

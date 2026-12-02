@@ -1,4 +1,4 @@
-import { findFiles } from "../../src/find/files.mjs";
+import findFiles from "../../src/find/files.mjs";
 import path from "node:path";
 
 const file = (name) => ({ name, isFile: () => true });

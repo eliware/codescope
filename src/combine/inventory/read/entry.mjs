@@ -1,10 +1,11 @@
-import { formatInventoryEntry } from "../format/entry.mjs";
-import { resolveInventoryPath } from "../paths.mjs";
-import { readInventoryFile } from "./file.mjs";
-import { validateInventorySample } from "../validate/sample.mjs";
-import { formatEnvironmentFileEntry, isEnvironmentFile } from "../environment-entry.mjs";
+import formatInventoryEntry from "../format/entry.mjs";
+import resolveInventoryPath from "../paths.mjs";
+import readInventoryFile from "./file.mjs";
+import validateInventorySample from "../validate/sample.mjs";
+import formatEnvironmentFileEntry from "../format-environment-file-entry.mjs";
+import isEnvironmentFile from "../environment-entry.mjs";
 
-export async function readInventoryEntry(
+async function readInventoryEntry(
   rootPath,
   relativePath,
   { pathApi, readOtherFileContents, inspectFile, openFile, executeGit },
@@ -23,3 +24,5 @@ export async function readInventoryEntry(
   });
   return formatInventoryEntry(relativePath, validateInventorySample(result));
 }
+
+export { readInventoryEntry as default };

@@ -1,4 +1,4 @@
-import { joinCombinedSections } from "../../src/combine/combined-source.mjs";
+import joinCombinedSections from "../../src/combine/combined-source.mjs";
 
 test("joins non-empty sections and enforces the shared character limit", () => {
   expect(joinCombinedSections(["one", "", "two"])).toBe("one\ntwo");

@@ -1,4 +1,4 @@
-import { resolveReviewOptions } from "../../src/review/resolve-options.mjs";
+import resolveReviewOptions from "../../src/review/resolve-options.mjs";
 
 test("merges defaults and preserves the file reader", () => {
   const readFile = () => {};

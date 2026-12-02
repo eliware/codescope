@@ -1,9 +1,9 @@
 import { lstat, readFile } from "node:fs/promises";
-import { validateCombineOptions } from "./policies.mjs";
-import { combineFileSections } from "./file-sections.mjs";
-import { selectFiles } from "./select-files.mjs";
+import validateCombineOptions from "./policies.mjs";
+import combineFileSections from "./file-sections.mjs";
+import selectFiles from "./select-files.mjs";
 
-export async function combineFiles(
+async function combineFiles(
   root,
   extension,
   {
@@ -38,3 +38,5 @@ export async function combineFiles(
     validateSymlinks,
   });
 }
+
+export { combineFiles as default };

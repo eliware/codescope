@@ -1,6 +1,6 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import { readConfigSource } from "../../../../src/combine/config/read-config/source.mjs";
+import readConfigSource from "../../../../src/combine/config/read-config/source.mjs";
 
 test("composes configuration validation and bounded reading", async () => {
   const readFileContents = jest.fn(async () => ({

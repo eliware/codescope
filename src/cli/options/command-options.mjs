@@ -1,6 +1,6 @@
-import { parseOptionValues } from "./parse-values.mjs";
+import parseOptionValues from "./parse-values.mjs";
 
-export function parseCommandOptions(tokens, usage, allowed, rejectVersion = false) {
+function parseCommandOptions(tokens, usage, allowed, rejectVersion = false) {
   const values = parseOptionValues(tokens);
   if (rejectVersion && ["--version", "-v"].includes(values.remaining[0]))
     throw new Error(`Option ${values.remaining[0]} is not valid for this command`);
@@ -12,3 +12,5 @@ export function parseCommandOptions(tokens, usage, allowed, rejectVersion = fals
     throw new Error(usage);
   return values;
 }
+
+export { parseCommandOptions as default };

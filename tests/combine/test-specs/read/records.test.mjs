@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readTestSpecRecords } from "../../../../src/combine/test-specs/read/records.mjs";
+import readTestSpecRecords from "../../../../src/combine/test-specs/read/records.mjs";
 
 test("reads selected Test specification records", async () => {
   await expect(

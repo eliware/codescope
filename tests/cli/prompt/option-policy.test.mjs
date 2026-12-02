@@ -1,4 +1,4 @@
-import { isPromptOption } from "../../../src/cli/prompt/option-policy.mjs";
+import isPromptOption from "../../../src/cli/prompt/option-policy.mjs";
 
 test("recognizes supported prompt options but leaves option-like prose as text", () => {
   expect(isPromptOption("--usage")).toBe(true);

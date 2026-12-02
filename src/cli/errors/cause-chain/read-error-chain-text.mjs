@@ -1,6 +1,6 @@
-import { iterateErrorChain } from "./iterate-error-chain.mjs";
+import iterateErrorChain from "./iterate-error-chain.mjs";
 
-export function readErrorChainText(cause) {
+function readErrorChainText(cause) {
   const messages = [];
   for (const current of iterateErrorChain(cause)) {
     if (current instanceof Error || typeof current?.message === "string")
@@ -8,3 +8,5 @@ export function readErrorChainText(cause) {
   }
   return messages.join(" ");
 }
+
+export { readErrorChainText as default };

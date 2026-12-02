@@ -1,4 +1,4 @@
-export async function countInputTokens(client, request, signal) {
+async function countInputTokens(client, request, signal) {
   const {
     store: _store,
     include: _include,
@@ -21,3 +21,5 @@ export async function countInputTokens(client, request, signal) {
   }
   return response.input_tokens;
 }
+
+export { countInputTokens as default };

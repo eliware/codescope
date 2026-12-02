@@ -1,8 +1,6 @@
-import {
-  isAbsolutePortablePath,
-  resolveConfigPath,
-  selectConfigFiles,
-} from "../../../src/combine/config/paths.mjs";
+import isAbsolutePortablePath from "../../../src/combine/config/paths.mjs";
+import resolveConfigPath from "../../../src/combine/config/resolve-config-path.mjs";
+import selectConfigFiles from "../../../src/combine/config/select-config-files.mjs";
 
 test("selects config entries not owned by another content section", () => {
   expect(

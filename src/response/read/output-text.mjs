@@ -1,6 +1,6 @@
-import { getFunctionToolName } from "../../review/request/function-tool-name.mjs";
+import getFunctionToolName from "../../review/request/function-tool-name.mjs";
 
-export function readOutputText(response, request) {
+function readOutputText(response, request) {
   const name = getFunctionToolName(request);
   const output = response?.output;
   if (output !== undefined && !Array.isArray(output))
@@ -20,3 +20,5 @@ export function readOutputText(response, request) {
   if (typeof response?.output_text === "string") return response.output_text;
   throw new Error("Provider response did not contain usable output");
 }
+
+export { readOutputText as default };

@@ -1,7 +1,7 @@
-import { readPrompt } from "./read-content.mjs";
-import { createSuggestionTool } from "../suggestion-tool.mjs";
+import readPrompt from "./read-content.mjs";
+import createSuggestionTool from "../suggestion-tool.mjs";
 
-export function createSuggestionPromptSources(profilePrompt) {
+function createSuggestionPromptSources(profilePrompt) {
   const suggestionTool = createSuggestionTool();
   const profile = (name) => profilePrompt(readPrompt(`suggestion-${name}.md`), suggestionTool);
   return {
@@ -18,3 +18,5 @@ export function createSuggestionPromptSources(profilePrompt) {
     prioritize: profile("prioritize"),
   };
 }
+
+export { createSuggestionPromptSources as default };

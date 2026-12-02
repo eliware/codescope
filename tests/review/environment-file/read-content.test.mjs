@@ -1,6 +1,5 @@
-import {
+import readEnvironmentContent, {
   MAX_ENVIRONMENT_FILE_BYTES,
-  readEnvironmentContent,
 } from "../../../src/review/environment-file/read-content.mjs";
 import { createEnvironmentReader } from "../../../test-fixtures/environment-file-handle.mjs";
 

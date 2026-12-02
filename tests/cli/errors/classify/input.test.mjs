@@ -1,4 +1,4 @@
-import { classifyInputMessage } from "../../../../src/cli/errors/classify/input.mjs";
+import classifyInputMessage from "../../../../src/cli/errors/classify/input.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("classifies repository input failures", () => {

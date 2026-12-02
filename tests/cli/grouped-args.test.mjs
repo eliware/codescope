@@ -1,4 +1,4 @@
-import { parseGroupedArgs } from "../../src/cli/grouped-args.mjs";
+import parseGroupedArgs from "../../src/cli/grouped-args.mjs";
 
 test("parses grouped review and suggestion commands", () => {
   expect(parseGroupedArgs("review", ["all", "--usage"])).toMatchObject({

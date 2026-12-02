@@ -1,4 +1,4 @@
-import { validateReviewScalarValues } from "../../../../src/review/options/validate/scalar-values.mjs";
+import validateReviewScalarValues from "../../../../src/review/options/validate/scalar-values.mjs";
 
 test("coordinates scalar option validation", () => {
   expect(() =>

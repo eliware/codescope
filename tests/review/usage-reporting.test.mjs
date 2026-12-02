@@ -1,4 +1,4 @@
-import { formatSingleRequestUsage } from "../../src/review/usage-reporting.mjs";
+import formatSingleRequestUsage from "../../src/review/usage-reporting.mjs";
 
 const model = "gpt-6-luna";
 

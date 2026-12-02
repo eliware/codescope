@@ -1,4 +1,4 @@
-import { createSuggestionTool } from "../../src/profiles/suggestion-tool.mjs";
+import createSuggestionTool from "../../src/profiles/suggestion-tool.mjs";
 
 test("builds the default suggestion schema", () => {
   const tool = createSuggestionTool();

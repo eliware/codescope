@@ -1,6 +1,6 @@
 import { MAX_CONFIG_BYTES } from "./read-config/source.mjs";
 
-export function normalizeConfigSampleSource(bounded, { readerProvided = false } = {}) {
+function normalizeConfigSampleSource(bounded, { readerProvided = false } = {}) {
   validateReaderResult(bounded);
   const source =
     bounded && typeof bounded === "object" && "data" in bounded ? bounded.data : bounded;
@@ -28,3 +28,5 @@ function validateReaderResult(bounded) {
   )
     throw new Error("Configuration reader must return text, bytes, or { data, truncated }");
 }
+
+export { normalizeConfigSampleSource as default };

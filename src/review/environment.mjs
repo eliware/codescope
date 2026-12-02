@@ -1,8 +1,8 @@
 import process from "node:process";
-import { loadEnvironmentFile } from "./environment/load-environment-file.mjs";
-import { resolveTokenEnvironment } from "./environment/resolve-provider-environment.mjs";
+import loadEnvironmentFile from "./environment/load-environment-file.mjs";
+import resolveTokenEnvironment from "./environment/resolve-provider-environment.mjs";
 
-export async function loadReviewEnvironment({
+async function loadReviewEnvironment({
   envFile,
   envFileExplicit,
   openEnvFile,
@@ -19,4 +19,6 @@ export async function loadReviewEnvironment({
   });
   return resolveTokenEnvironment(fileEnvironment, environment);
 }
-export { resolveTokenEnvironment } from "./environment/resolve-provider-environment.mjs";
+export { default as resolveTokenEnvironment } from "./environment/resolve-provider-environment.mjs";
+
+export { loadReviewEnvironment as default };

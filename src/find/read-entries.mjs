@@ -1,6 +1,6 @@
-import { validateEntryNames } from "./entries.mjs";
+import validateEntryNames from "./entries.mjs";
 
-export async function readDirectoryEntries(readDirectory, directory, root, pathApi) {
+async function readDirectoryEntries(readDirectory, directory, root, pathApi) {
   let entries;
   try {
     entries = await readDirectory(directory, { withFileTypes: true });
@@ -19,3 +19,5 @@ export async function readDirectoryEntries(readDirectory, directory, root, pathA
     (left, right) => Number(left.name > right.name) - Number(left.name < right.name),
   );
 }
+
+export { readDirectoryEntries as default };

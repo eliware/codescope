@@ -1,4 +1,4 @@
-import { attachProviderFailureDetails } from "../../../src/review/failure/attach-provider-failure-details.mjs";
+import attachProviderFailureDetails from "../../../src/review/failure/attach-provider-failure-details.mjs";
 import { ResponsesError } from "@eliware/openai";
 
 test("attaches provider error details", () => {

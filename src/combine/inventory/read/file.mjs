@@ -1,9 +1,9 @@
 import { lstat, open } from "node:fs/promises";
 import { MAX_OTHER_FILE_BYTES } from "../../other/policy.mjs";
-import { readHandleUpToLimit } from "../../read-file/up-to-limit.mjs";
-import { readFileFromHandle } from "../../read-file/from-handle.mjs";
+import readHandleUpToLimit from "../../read-file/read-handle-up-to-limit.mjs";
+import readFileFromHandle from "../../read-file/from-handle.mjs";
 
-export async function readInventoryFile(
+async function readInventoryFile(
   filePath,
   relativePath,
   { readOtherFileContents, inspectFile = lstat, openFile = open } = {},
@@ -18,3 +18,5 @@ export async function readInventoryFile(
     readHandle: (handle) => readHandleUpToLimit(handle, MAX_OTHER_FILE_BYTES),
   });
 }
+
+export { readInventoryFile as default };

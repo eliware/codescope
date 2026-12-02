@@ -1,6 +1,6 @@
-import { collectAllSections } from "./all/sections.mjs";
-import { joinCombinedSections } from "./combined-source.mjs";
-export async function combineAllFiles(root, options = {}) {
+import collectAllSections from "./all/sections.mjs";
+import joinCombinedSections from "./combined-source.mjs";
+async function combineAllFiles(root, options = {}) {
   const sections = await collectAllSections(root, options);
   return joinCombinedSections(
     [
@@ -17,3 +17,5 @@ export async function combineAllFiles(root, options = {}) {
     options.maxChars,
   );
 }
+
+export { combineAllFiles as default };

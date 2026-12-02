@@ -1,4 +1,4 @@
-import { readSourceFile } from "../../../src/combine/read/file.mjs";
+import readSourceFile from "../../../src/combine/read/file.mjs";
 import path from "node:path";
 
 test("reads regular source content", async () => {

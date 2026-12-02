@@ -1,7 +1,7 @@
-import { fillPrompt } from "./read-content.mjs";
-import { createReviewTool } from "../review-tool.mjs";
+import fillPrompt from "./fill-prompt.mjs";
+import createReviewTool from "../review-tool.mjs";
 
-export function createAnalysisPromptSources(profilePrompt) {
+function createAnalysisPromptSources(profilePrompt) {
   const priorityPrompt = (maximum) =>
     profilePrompt(fillPrompt("priority.md", { MAXIMUM: maximum }), createReviewTool());
   const analysisPrompt = (subject) =>
@@ -16,3 +16,5 @@ export function createAnalysisPromptSources(profilePrompt) {
     },
   };
 }
+
+export { createAnalysisPromptSources as default };

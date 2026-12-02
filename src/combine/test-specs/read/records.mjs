@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
-import { readBatches } from "../../batches.mjs";
-import { readSourceFile } from "../../read/file.mjs";
-import { resolveTestSpecPath } from "../paths.mjs";
+import readBatches from "../../batches.mjs";
+import readSourceFile from "../../read/file.mjs";
+import resolveTestSpecPath from "../resolve-test-spec-path.mjs";
 
-export function readTestSpecRecords(
+function readTestSpecRecords(
   specsRoot,
   files,
   {
@@ -31,3 +31,5 @@ export function readTestSpecRecords(
     },
   });
 }
+
+export { readTestSpecRecords as default };

@@ -1,4 +1,4 @@
-import { assertWithinLimit } from "../../src/combine/assert-within-limit.mjs";
+import assertWithinLimit from "../../src/combine/assert-within-limit.mjs";
 
 test("allows exact limits and rejects totals above the limit", () => {
   expect(() => assertWithinLimit(10, 10)).not.toThrow();

@@ -1,4 +1,4 @@
-export function assertCompleteWrite(result, output) {
+function assertCompleteWrite(result, output) {
   if (result && typeof result === "object" && "written" in result) {
     if (!Number.isInteger(result.written) || result.written < 0)
       throw new Error("Writer reported an invalid written character count");
@@ -10,3 +10,5 @@ export function assertCompleteWrite(result, output) {
   }
   throw new Error("Writer returned an unsupported result. Expected { written }.");
 }
+
+export { assertCompleteWrite as default };

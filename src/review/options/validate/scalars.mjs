@@ -1,7 +1,9 @@
-import { validateReviewScalarValues } from "./scalar-values.mjs";
-import { validatePromptRequest } from "../validate-prompt/request.mjs";
+import validateReviewScalarValues from "./scalar-values.mjs";
+import validatePromptRequest from "../validate-prompt/request.mjs";
 
-export function validateReviewScalars(options) {
+function validateReviewScalars(options) {
   validateReviewScalarValues(options);
   validatePromptRequest(options);
 }
+
+export { validateReviewScalars as default };

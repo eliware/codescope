@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { usage } from "../../src/cli/help.mjs";
+import usage from "../../src/cli/help.mjs";
 
 test("reads the quick-start document as the help message", () => {
   const readFile = jest.fn(() => "# Setup guide");

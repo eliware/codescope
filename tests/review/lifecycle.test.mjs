@@ -1,4 +1,4 @@
-import { runReview } from "../../src/review/lifecycle.mjs";
+import runReview from "../../src/review/lifecycle.mjs";
 import { createEnvironmentReader } from "../../test-fixtures/environment-file-handle.mjs";
 
 test("resolves options and delegates a review through the pipeline", async () => {

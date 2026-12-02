@@ -1,4 +1,4 @@
-import { runProfileCommand } from "../../../src/cli/profile/command.mjs";
+import runProfileCommand from "../../../src/cli/profile/command.mjs";
 
 test("runs a profile and translates its options", async () => {
   const calls = [];

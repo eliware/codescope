@@ -1,4 +1,4 @@
-import { decorateProfilePrompt } from "../../src/profiles/tool-decoration.mjs";
+import decorateProfilePrompt from "../../src/profiles/tool-decoration.mjs";
 
 test("adds only the suggestion schema by default", () => {
   const prompt = decorateProfilePrompt({ tools: [] }, "suggest", ["security"]);

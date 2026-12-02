@@ -1,7 +1,7 @@
 import { REVIEW_CATEGORIES } from "./categories.mjs";
-import { readPrompt } from "./prompt-sources/read-content.mjs";
+import readPrompt from "./prompt-sources/read-content.mjs";
 
-export function createReviewTool(categories = REVIEW_CATEGORIES) {
+function createReviewTool(categories = REVIEW_CATEGORIES) {
   return {
     type: "function",
     name: "submit_review",
@@ -63,3 +63,5 @@ export function createReviewTool(categories = REVIEW_CATEGORIES) {
 }
 
 export const reviewTool = createReviewTool();
+
+export { createReviewTool as default };

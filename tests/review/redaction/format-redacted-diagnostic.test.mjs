@@ -1,4 +1,4 @@
-import { formatRedactedDiagnostic } from "../../../src/review/redaction/format-redacted-diagnostic.mjs";
+import formatRedactedDiagnostic from "../../../src/review/redaction/format-redacted-diagnostic.mjs";
 
 test("normalizes non-string values before redaction", () => {
   expect(formatRedactedDiagnostic(null)).toEqual({ text: "", truncated: false });

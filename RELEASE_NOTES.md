@@ -1,5 +1,14 @@
 # Release Notes
 
+## 16.0.0 — 2026-12-02
+
+### Changed
+
+- Set the CodeScope package version to 16.0.0.
+- Update @eliware/common and @eliware/test to 16.0.0.
+- Refactor implementation modules to export one default method each.
+- Refresh the lockfile with updated compatible package versions.
+
 ## 15.1.1 — 2026-11-14
 
 ### Changed

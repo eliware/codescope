@@ -1,4 +1,4 @@
-import { requestProviderResponse } from "../../../src/review/provider/request.mjs";
+import requestProviderResponse from "../../../src/review/provider/request.mjs";
 
 test("passes the prepared request to Responses", async () => {
   let received;

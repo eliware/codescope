@@ -1,4 +1,4 @@
-export function readStringProperty(value, property) {
+function readStringProperty(value, property) {
   try {
     const propertyValue = value?.[property];
     return typeof propertyValue === "string" ? propertyValue : undefined;
@@ -6,3 +6,5 @@ export function readStringProperty(value, property) {
     return undefined;
   }
 }
+
+export { readStringProperty as default };

@@ -1,12 +1,12 @@
 import { lstat, open, readFile } from "node:fs/promises";
 import path from "node:path";
-import { readTestSpecApplicability } from "./test-specs/applicability.mjs";
-import { discoverTestSpecFiles } from "./test-specs/discover.mjs";
-import { selectTestSpecFiles } from "./test-specs/selection.mjs";
-import { readTestSpecRecords } from "./test-specs/read/records.mjs";
-import { formatTestSpecEvidence } from "./test-specs/evidence-output.mjs";
+import readTestSpecApplicability from "./test-specs/applicability.mjs";
+import discoverTestSpecFiles from "./test-specs/discover.mjs";
+import selectTestSpecFiles from "./test-specs/selection.mjs";
+import readTestSpecRecords from "./test-specs/read/records.mjs";
+import formatTestSpecEvidence from "./test-specs/evidence-output.mjs";
 
-export async function combineTestSpecs(
+async function combineTestSpecs(
   root,
   {
     testRoot,
@@ -74,3 +74,5 @@ export async function combineTestSpecs(
     records: selection.files.map((file, index) => ({ file, contents: sources[index] })),
   });
 }
+
+export { combineTestSpecs as default };

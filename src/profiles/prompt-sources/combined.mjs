@@ -1,7 +1,7 @@
-import { readPrompt } from "./read-content.mjs";
-import { createUnifiedTool } from "../unified-tool.mjs";
+import readPrompt from "./read-content.mjs";
+import createUnifiedTool from "../unified-tool.mjs";
 
-export function createCombinedPromptSources(profilePrompt) {
+function createCombinedPromptSources(profilePrompt) {
   const combinedProfilePrompt = (focus, tool) =>
     profilePrompt(focus, tool, { globalReviewInstructions: "" });
   const allPrompt = combinedProfilePrompt(readPrompt("all.md"));
@@ -19,3 +19,5 @@ export function createCombinedPromptSources(profilePrompt) {
   const releasePrompt = buildPrompt("combined-release.md");
   return { combinedAllPrompt, releasePrompt };
 }
+
+export { createCombinedPromptSources as default };

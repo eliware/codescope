@@ -1,10 +1,10 @@
 import { lstat, readFile } from "node:fs/promises";
 import path from "node:path";
-import { assertWithinLimit } from "./assert-within-limit.mjs";
-import { formatSourceSection } from "./section/format.mjs";
-import { readSourceFile } from "./read/file.mjs";
+import assertWithinLimit from "./assert-within-limit.mjs";
+import formatSourceSection from "./section/format.mjs";
+import readSourceFile from "./read/file.mjs";
 
-export async function combinePackageJson(root, options = {}) {
+async function combinePackageJson(root, options = {}) {
   const readFileContents = options.readFileContents ?? readFile;
   const inspectFile = options.inspectFile ?? lstat;
   const pathApi = options.platform === "win32" ? path.win32 : path.posix;
@@ -26,3 +26,5 @@ export async function combinePackageJson(root, options = {}) {
     throw new Error(`Cannot read package.json: ${cause.message}`, { cause });
   }
 }
+
+export { combinePackageJson as default };

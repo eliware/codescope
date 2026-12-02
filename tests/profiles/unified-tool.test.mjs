@@ -1,4 +1,4 @@
-import { createUnifiedTool } from "../../src/profiles/unified-tool.mjs";
+import createUnifiedTool from "../../src/profiles/unified-tool.mjs";
 
 test("builds the default unified review schema", () => {
   const tool = createUnifiedTool();

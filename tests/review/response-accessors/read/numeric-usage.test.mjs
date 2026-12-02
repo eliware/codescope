@@ -1,4 +1,4 @@
-import { readNumericUsage } from "../../../../src/review/response-accessors/read/numeric-usage.mjs";
+import readNumericUsage from "../../../../src/review/response-accessors/read/numeric-usage.mjs";
 
 test("preserves valid usage counters and marks malformed fields", () => {
   expect(readNumericUsage({ usage: { input_tokens: 2, output_tokens: -1, note: "bad" } })).toEqual({

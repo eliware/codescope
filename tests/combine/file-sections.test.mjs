@@ -1,4 +1,4 @@
-import { combineFileSections } from "../../src/combine/file-sections.mjs";
+import combineFileSections from "../../src/combine/file-sections.mjs";
 
 test("combines supplied file sections", async () => {
   await expect(

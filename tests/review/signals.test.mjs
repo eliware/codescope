@@ -1,4 +1,4 @@
-import { registerReviewSignals } from "../../src/review/signals.mjs";
+import registerReviewSignals from "../../src/review/signals.mjs";
 
 test("registers a shutdown hook that aborts the controller", () => {
   const controller = new AbortController();

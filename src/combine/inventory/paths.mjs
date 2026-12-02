@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export function resolveInventoryPath(rootPath, relativePath, pathApi) {
+function resolveInventoryPath(rootPath, relativePath, pathApi) {
   const portablePath = pathApi.sep === "\\" ? relativePath.replaceAll("\\", "/") : relativePath;
   if (
     path.posix.isAbsolute(portablePath) ||
@@ -20,18 +20,4 @@ export function resolveInventoryPath(rootPath, relativePath, pathApi) {
   return resolvedPath;
 }
 
-export function selectInventoryFiles(root, inventory, pathApi, isIncludedContent) {
-  const rootPath = pathApi.resolve(root);
-  for (const relativePath of inventory)
-    if (typeof relativePath !== "string") throw new Error("Inventory paths must be strings");
-  return inventory
-    .map((relativePath) =>
-      pathApi.sep === "\\" ? relativePath.replaceAll("\\", "/") : relativePath,
-    )
-    .map((relativePath) => {
-      resolveInventoryPath(rootPath, relativePath, pathApi);
-      return relativePath;
-    })
-    .filter((relativePath) => !isIncludedContent(relativePath))
-    .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
-}
+export { resolveInventoryPath as default };

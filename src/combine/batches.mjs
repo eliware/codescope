@@ -1,7 +1,7 @@
-import { addBatchLength } from "./add-batch-length.mjs";
-import { assertWithinLimit } from "./assert-within-limit.mjs";
+import addBatchLength from "./add-batch-length.mjs";
+import assertWithinLimit from "./assert-within-limit.mjs";
 
-export async function readBatches(files, { batchSize, maxChars, read }) {
+async function readBatches(files, { batchSize, maxChars, read }) {
   if (!Number.isInteger(batchSize) || batchSize < 1)
     throw new Error("Batch length must be a positive integer");
   const sections = Array(files.length);
@@ -31,3 +31,5 @@ export async function readBatches(files, { batchSize, maxChars, read }) {
   await Promise.all(Array.from({ length: Math.min(batchSize, files.length) }, worker));
   return sections;
 }
+
+export { readBatches as default };

@@ -1,6 +1,6 @@
-import { attachRepositoryEvidence } from "../../../src/review/request/attach-repository-evidence.mjs";
-import { readPrompt } from "../../../src/profiles/prompt-sources/read-content.mjs";
-import { frameTestSpecPromptContext } from "../../../src/test-specs/prompt-context.mjs";
+import attachRepositoryEvidence from "../../../src/review/request/attach-repository-evidence.mjs";
+import readPrompt from "../../../src/profiles/prompt-sources/read-content.mjs";
+import frameTestSpecPromptContext from "../../../src/test-specs/prompt-context.mjs";
 
 const developer = (text) => ({
   role: "developer",

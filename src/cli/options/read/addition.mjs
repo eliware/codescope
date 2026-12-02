@@ -1,4 +1,4 @@
-export function readAddition(tokens, index) {
+function readAddition(tokens, index) {
   const option = tokens[index];
   const equalsForm = option.match(/^(--add|-a)=(.*)$/u);
   if (equalsForm) {
@@ -11,3 +11,5 @@ export function readAddition(tokens, index) {
   if (value === undefined || !value.trim()) throw new Error(`${option} requires a value`);
   return { value, nextIndex: index + 1 };
 }
+
+export { readAddition as default };

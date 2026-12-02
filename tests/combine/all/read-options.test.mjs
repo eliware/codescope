@@ -1,4 +1,4 @@
-import { createAllReadOptions } from "../../../src/combine/all/read-options.mjs";
+import createAllReadOptions from "../../../src/combine/all/read-options.mjs";
 
 test("creates shared all-context read options", async () => {
   const reads = [];

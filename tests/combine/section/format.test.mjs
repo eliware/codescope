@@ -1,4 +1,4 @@
-import { formatSourceSection } from "../../../src/combine/section/format.mjs";
+import formatSourceSection from "../../../src/combine/section/format.mjs";
 
 test("formats source content with a path header and line numbers", () => {
   expect(formatSourceSection("src/a.mjs", "one\ntwo\n")).toBe(

@@ -1,5 +1,5 @@
-import { formatTestSpecEvidence } from "../../../src/combine/test-specs/evidence-output.mjs";
-import { extractTestSpecPromptContext } from "../../../src/test-specs/prompt-context.mjs";
+import formatTestSpecEvidence from "../../../src/combine/test-specs/evidence-output.mjs";
+import extractTestSpecPromptContext from "../../../src/test-specs/extract-test-spec-prompt-context.mjs";
 
 test("formats unavailable and invalid Test-spec outcomes", () => {
   expect(formatTestSpecEvidence({ status: "checkout-unavailable" })).toContain(

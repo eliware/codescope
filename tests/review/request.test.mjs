@@ -1,5 +1,5 @@
-import { prepareRequest } from "../../src/review/request.mjs";
-import { readPrompt } from "../../src/profiles/prompt-sources/read-content.mjs";
+import prepareRequest from "../../src/review/request.mjs";
+import readPrompt from "../../src/profiles/prompt-sources/read-content.mjs";
 
 const defaultDeveloperText = readPrompt("guidance-developer.md");
 

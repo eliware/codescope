@@ -1,4 +1,4 @@
-import { decodeConfigText } from "../../../src/combine/config/decode-config-text.mjs";
+import decodeConfigText from "../../../src/combine/config/decode-config-text.mjs";
 
 test("decodes UTF-8 and omits incomplete characters at the sample boundary", () => {
   expect(decodeConfigText(Buffer.from("plain"), false, "config.yml")).toBe("plain");

@@ -1,4 +1,4 @@
-import { parseArgs } from "../../../src/cli/args/parse-args.mjs";
+import parseArgs from "../../../src/cli/args/parse-args.mjs";
 
 test("merges leading and command options while preserving addition order", () => {
   expect(parseArgs(["--usage", "--add", "first", "all", "--add", "last"])).toMatchObject({

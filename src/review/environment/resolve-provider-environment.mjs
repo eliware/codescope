@@ -1,4 +1,4 @@
-export function resolveTokenEnvironment(fileEnvironment, environment) {
+function resolveTokenEnvironment(fileEnvironment, environment) {
   const processValue = environment.OPENAI_API_TOKEN;
   const fileValue = fileEnvironment.OPENAI_API_TOKEN;
   const processToken = typeof processValue === "string" ? processValue.trim() : "";
@@ -7,3 +7,5 @@ export function resolveTokenEnvironment(fileEnvironment, environment) {
   if (fileToken) return { OPENAI_API_TOKEN: fileToken };
   return {};
 }
+
+export { resolveTokenEnvironment as default };

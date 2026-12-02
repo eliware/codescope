@@ -1,4 +1,4 @@
-import { combineAllFiles } from "../../src/combine/all.mjs";
+import combineAllFiles from "../../src/combine/all.mjs";
 
 test("preserves the all-context section ordering", async () => {
   const names = [

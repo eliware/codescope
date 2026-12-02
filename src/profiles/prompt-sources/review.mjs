@@ -1,7 +1,7 @@
-import { readPrompt } from "./read-content.mjs";
-import { createReviewTool } from "../review-tool.mjs";
+import readPrompt from "./read-content.mjs";
+import createReviewTool from "../review-tool.mjs";
 
-export function createReviewPromptSources(profilePrompt) {
+function createReviewPromptSources(profilePrompt) {
   const reviewTool = createReviewTool();
   const defaultPrompt = profilePrompt(readPrompt("profile-review.md"), reviewTool);
   const refactorPrompt = profilePrompt(readPrompt("profile-refactor.md"), reviewTool);
@@ -15,3 +15,5 @@ export function createReviewPromptSources(profilePrompt) {
     defaultPrompt,
   };
 }
+
+export { createReviewPromptSources as default };

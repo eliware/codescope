@@ -1,4 +1,4 @@
-import { parseDirectCommandArgs } from "../../../src/cli/args/direct-command.mjs";
+import parseDirectCommandArgs from "../../../src/cli/args/direct-command.mjs";
 
 test("parses direct profiles and metadata commands", () => {
   expect(parseDirectCommandArgs("all", ["--dry-run"])).toMatchObject({

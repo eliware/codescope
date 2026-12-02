@@ -1,4 +1,4 @@
-export function createProviderFailure(cause) {
+function createProviderFailure(cause) {
   const message = safeMessage(cause);
   return new Error(`OpenAI request failed: ${message}`, { cause });
 }
@@ -10,3 +10,5 @@ function safeMessage(cause) {
     return "failure details unavailable";
   }
 }
+
+export { createProviderFailure as default };

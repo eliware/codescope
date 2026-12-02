@@ -1,4 +1,4 @@
-import { prepareAllowedRequestFields } from "../../../src/review/request/prepare-allowed-fields.mjs";
+import prepareAllowedRequestFields from "../../../src/review/request/prepare-allowed-fields.mjs";
 
 test("rejects unsupported request fields and projects the allowed fields", () => {
   const prompt = { model: "x", input: [], tools: [], custom: "ignored" };

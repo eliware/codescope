@@ -1,5 +1,5 @@
 import { EventEmitter } from "node:events";
-import { createDefaultWriter } from "../../src/cli/default-writer.mjs";
+import createDefaultWriter from "../../src/cli/default-writer.mjs";
 
 test("resolves with the number of written characters", async () => {
   const writes = [];

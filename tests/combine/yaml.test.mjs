@@ -1,4 +1,4 @@
-import { combineYamlFiles } from "../../src/combine/yaml.mjs";
+import combineYamlFiles from "../../src/combine/yaml.mjs";
 
 test("includes all repository YAML and YML content without the config line limit", async () => {
   const longYaml = Array.from({ length: 205 }, (_, index) => `line-${index + 1}`).join("\n");

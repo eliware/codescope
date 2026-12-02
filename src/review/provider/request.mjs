@@ -1,6 +1,6 @@
 import { ResponsesError } from "@eliware/openai";
 
-export async function requestProviderResponse(
+async function requestProviderResponse(
   client,
   request,
   signal,
@@ -52,3 +52,5 @@ export async function requestProviderResponse(
   }
   return response;
 }
+
+export { requestProviderResponse as default };

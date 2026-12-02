@@ -2,7 +2,7 @@ import path from "node:path";
 
 const SUPPORTED_PLATFORMS = new Set(["linux", "darwin", "freebsd", "win32"]);
 
-export function validateCombineOptions(root, { concurrency, maxChars, platform }) {
+function validateCombineOptions(root, { concurrency, maxChars, platform }) {
   if (!SUPPORTED_PLATFORMS.has(platform))
     throw new Error(`Unsupported combine platform: ${platform}`);
   if (!Number.isInteger(concurrency) || concurrency < 1)
@@ -20,3 +20,5 @@ export function validateCombineOptions(root, { concurrency, maxChars, platform }
   if (platform !== "win32" && windowsRoot)
     throw new Error("Windows-style source roots require a Windows host");
 }
+
+export { validateCombineOptions as default };

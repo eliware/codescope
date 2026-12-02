@@ -1,4 +1,4 @@
-import { runPromptCommand } from "../../../src/cli/prompt/command.mjs";
+import runPromptCommand from "../../../src/cli/prompt/command.mjs";
 
 test("runs a custom prompt through the all context without a verdict", async () => {
   const calls = [];

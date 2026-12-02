@@ -1,7 +1,5 @@
-import {
-  assertNotSymbolicLink,
-  assertRegularFile,
-} from "../../../src/review/environment-file/safety.mjs";
+import assertNotSymbolicLink from "../../../src/review/environment-file/safety.mjs";
+import assertRegularFile from "../../../src/review/environment-file/assert-regular-file.mjs";
 
 test("validates regular file metadata", () => {
   const metadata = { isSymbolicLink: () => false, isFile: () => true };

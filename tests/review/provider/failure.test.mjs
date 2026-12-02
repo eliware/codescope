@@ -1,4 +1,4 @@
-import { createProviderFailure } from "../../../src/review/provider/failure.mjs";
+import createProviderFailure from "../../../src/review/provider/failure.mjs";
 
 test("preserves the provider failure cause", () => {
   const cause = new Error("failed");

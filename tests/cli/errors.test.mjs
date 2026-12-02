@@ -1,4 +1,4 @@
-import { errorExitCode } from "../../src/cli/errors.mjs";
+import errorExitCode from "../../src/cli/errors.mjs";
 import { EXIT_CODES } from "../../src/cli/errors/exit-codes.mjs";
 
 test("prefers typed errors over message classification and defaults unknown errors to input", () => {

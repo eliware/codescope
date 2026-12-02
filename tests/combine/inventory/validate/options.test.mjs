@@ -1,4 +1,4 @@
-import { validateInventoryOptions } from "../../../../src/combine/inventory/validate/options.mjs";
+import validateInventoryOptions from "../../../../src/combine/inventory/validate/options.mjs";
 
 test("accepts positive integer concurrency", () => {
   expect(() => validateInventoryOptions(1)).not.toThrow();

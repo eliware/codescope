@@ -12,7 +12,7 @@ const allowedFields = [
   "prompt_cache_options",
 ];
 
-export function prepareAllowedRequestFields(prompt) {
+function prepareAllowedRequestFields(prompt) {
   const source = structuredClone(prompt);
   const unexpected = Object.keys(source).filter((field) => !allowedFields.includes(field));
   if (unexpected.length)
@@ -30,3 +30,5 @@ export function prepareAllowedRequestFields(prompt) {
     throw new Error("prompt.json contains invalid Responses API fields");
   return request;
 }
+
+export { prepareAllowedRequestFields as default };

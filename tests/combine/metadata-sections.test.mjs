@@ -1,4 +1,4 @@
-import { collectMetadataSections } from "../../src/combine/metadata-sections.mjs";
+import collectMetadataSections from "../../src/combine/metadata-sections.mjs";
 
 test("collects metadata sections", async () => {
   const result = await collectMetadataSections(

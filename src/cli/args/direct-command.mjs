@@ -1,9 +1,9 @@
-import { parseOptionValues } from "../options/parse-values.mjs";
-import { parseProfileArgs } from "../profile/args.mjs";
-import { parseMetaCommand } from "../meta-args.mjs";
-import { normalizeCommand } from "./normalize-command.mjs";
+import parseOptionValues from "../options/parse-values.mjs";
+import parseProfileArgs from "../profile/args.mjs";
+import parseMetaCommand from "../meta-args.mjs";
+import normalizeCommand from "./normalize-command.mjs";
 
-export function parseDirectCommandArgs(first, rest) {
+function parseDirectCommandArgs(first, rest) {
   const values = parseOptionValues(rest);
   const metaTokens = values.remaining.filter(
     (token) => !["--usage", "--dry-run", "--debug-request"].includes(token),
@@ -17,3 +17,5 @@ export function parseDirectCommandArgs(first, rest) {
   if (first.startsWith("-")) throw new Error(`Unknown option: ${first}`);
   return normalizeCommand(parseProfileArgs(first, values.remaining), values);
 }
+
+export { parseDirectCommandArgs as default };

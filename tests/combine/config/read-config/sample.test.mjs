@@ -1,4 +1,4 @@
-import { readConfigSample } from "../../../../src/combine/config/read-config/sample.mjs";
+import readConfigSample from "../../../../src/combine/config/read-config/sample.mjs";
 
 test("normalizes bounded text and byte samples", () => {
   expect(readConfigSample("plain text")).toEqual({

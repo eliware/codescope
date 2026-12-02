@@ -1,4 +1,4 @@
-import { main } from "../../src/cli/main.mjs";
+import main from "../../src/cli/main.mjs";
 
 test("dispatches a metadata command through the public CLI boundary", async () => {
   const output = [];

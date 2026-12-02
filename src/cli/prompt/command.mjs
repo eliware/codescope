@@ -1,7 +1,7 @@
-import { getProfile } from "../../profiles/index.mjs";
-import { applyEffort } from "./options.mjs";
+import getProfile from "../../profiles/index.mjs";
+import applyEffort from "./options.mjs";
 
-export async function runPromptCommand({
+async function runPromptCommand({
   cwd,
   write,
   review,
@@ -28,3 +28,5 @@ export async function runPromptCommand({
   });
   return 0;
 }
+
+export { runPromptCommand as default };

@@ -1,8 +1,7 @@
 import { open } from "node:fs/promises";
+import readHandleUpToLimit from "./read-handle-up-to-limit.mjs";
 
-const READ_CHUNK_BYTES = 64 * 1024;
-
-export async function readFileUpToLimit(filePath, maxBytes, { openFile = open } = {}) {
+async function readFileUpToLimit(filePath, maxBytes, { openFile = open } = {}) {
   const handle = await openFile(filePath, "r");
   try {
     return await readHandleUpToLimit(handle, maxBytes);
@@ -11,16 +10,4 @@ export async function readFileUpToLimit(filePath, maxBytes, { openFile = open } 
   }
 }
 
-export async function readHandleUpToLimit(handle, maxBytes) {
-  const chunks = [];
-  const targetBytes = maxBytes + 1;
-  let length = 0;
-  while (length < targetBytes) {
-    const buffer = Buffer.alloc(Math.min(READ_CHUNK_BYTES, targetBytes - length));
-    const { bytesRead } = await handle.read(buffer, 0, buffer.length, null);
-    if (bytesRead === 0) break;
-    chunks.push(buffer.subarray(0, bytesRead));
-    length += bytesRead;
-  }
-  return { data: Buffer.concat(chunks, length), truncated: length > maxBytes };
-}
+export { readFileUpToLimit as default };

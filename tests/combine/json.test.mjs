@@ -1,4 +1,4 @@
-import { combineJsonFiles } from "../../src/combine/json.mjs";
+import combineJsonFiles from "../../src/combine/json.mjs";
 
 const directories = {
   "/repo": [

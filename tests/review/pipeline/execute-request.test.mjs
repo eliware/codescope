@@ -1,4 +1,4 @@
-import { executeRequest } from "../../../src/review/pipeline/execute-request.mjs";
+import executeRequest from "../../../src/review/pipeline/execute-request.mjs";
 
 test("executes and returns the finalized session output", async () => {
   const output = await executeRequest({

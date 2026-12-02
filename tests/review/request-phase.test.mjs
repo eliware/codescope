@@ -1,4 +1,4 @@
-import { prepareReviewRequest } from "../../src/review/request-phase.mjs";
+import prepareReviewRequest from "../../src/review/request-phase.mjs";
 
 test("prepares a review request and applies model/custom prompt data", () => {
   const prompt = {

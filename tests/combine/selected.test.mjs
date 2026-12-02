@@ -1,5 +1,5 @@
-import { combineSelectedFiles } from "../../src/combine/selected.mjs";
-import { extractTestSpecPromptContext } from "../../src/test-specs/prompt-context.mjs";
+import combineSelectedFiles from "../../src/combine/selected.mjs";
+import extractTestSpecPromptContext from "../../src/test-specs/extract-test-spec-prompt-context.mjs";
 
 test("combines selected implementation, tests, and docs in order", async () => {
   const options = {

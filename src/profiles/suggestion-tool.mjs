@@ -1,7 +1,7 @@
 import { SUGGESTION_CATEGORIES } from "./categories.mjs";
-import { readPrompt } from "./prompt-sources/read-content.mjs";
+import readPrompt from "./prompt-sources/read-content.mjs";
 
-export function createSuggestionTool(categories = SUGGESTION_CATEGORIES) {
+function createSuggestionTool(categories = SUGGESTION_CATEGORIES) {
   return {
     type: "function",
     name: "submit_suggestions",
@@ -49,3 +49,5 @@ export function createSuggestionTool(categories = SUGGESTION_CATEGORIES) {
 }
 
 export const suggestionTool = createSuggestionTool();
+
+export { createSuggestionTool as default };

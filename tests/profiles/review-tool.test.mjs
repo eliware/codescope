@@ -1,4 +1,4 @@
-import { createReviewTool } from "../../src/profiles/review-tool.mjs";
+import createReviewTool from "../../src/profiles/review-tool.mjs";
 
 test("builds the default review schema", () => {
   const tool = createReviewTool();

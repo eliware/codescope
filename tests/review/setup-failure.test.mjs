@@ -1,4 +1,4 @@
-import { createSetupFailure } from "../../src/review/setup-failure.mjs";
+import createSetupFailure from "../../src/review/setup-failure.mjs";
 
 test("creates a setup failure with the cause message", () => {
   expect(createSetupFailure(new Error("bad setup")).message).toBe(

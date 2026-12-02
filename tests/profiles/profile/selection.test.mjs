@@ -1,8 +1,6 @@
-import {
-  getProfileFiles,
-  getSuggestionCategories,
-  PROFILE_NAMES,
-} from "../../../src/profiles/profile/selection.mjs";
+import { PROFILE_NAMES } from "../../../src/profiles/profile/selection.mjs";
+import getProfileFiles from "../../../src/profiles/profile/selection.mjs";
+import getSuggestionCategories from "../../../src/profiles/profile/get-suggestion-categories.mjs";
 
 test("derives profile names and source selections from definitions", () => {
   expect(PROFILE_NAMES).toContain("all");

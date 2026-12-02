@@ -1,11 +1,11 @@
-import { readErrorChainText } from "../cause-chain/read-error-chain-text.mjs";
-import { classifyTimeoutMessage } from "./timeout.mjs";
-import { classifyUsageMessage } from "./usage.mjs";
-import { classifyConfigurationMessage } from "./configuration.mjs";
-import { classifyInputMessage } from "./input.mjs";
-import { classifyApiMessage } from "./api.mjs";
+import readErrorChainText from "../cause-chain/read-error-chain-text.mjs";
+import classifyTimeoutMessage from "./timeout.mjs";
+import classifyUsageMessage from "./usage.mjs";
+import classifyConfigurationMessage from "./configuration.mjs";
+import classifyInputMessage from "./input.mjs";
+import classifyApiMessage from "./api.mjs";
 
-export function classifyErrorMessage(cause) {
+function classifyErrorMessage(cause) {
   const text = readErrorChainText(cause);
   return (
     classifyTimeoutMessage(text) ??
@@ -15,3 +15,5 @@ export function classifyErrorMessage(cause) {
     classifyApiMessage(text)
   );
 }
+
+export { classifyErrorMessage as default };

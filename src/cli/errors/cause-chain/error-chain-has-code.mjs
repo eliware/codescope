@@ -1,8 +1,10 @@
-import { iterateErrorChain } from "./iterate-error-chain.mjs";
+import iterateErrorChain from "./iterate-error-chain.mjs";
 
-export function errorChainHasCode(cause, code) {
+function errorChainHasCode(cause, code) {
   for (const current of iterateErrorChain(cause)) {
     if (current.code === code) return true;
   }
   return false;
 }
+
+export { errorChainHasCode as default };

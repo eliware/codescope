@@ -1,4 +1,4 @@
-import { readHandleUpToChars } from "../../../src/combine/read/handle-up-to-chars.mjs";
+import readHandleUpToChars from "../../../src/combine/read/handle-up-to-chars.mjs";
 
 test("reads only the character budget and a bounded overflow sample", async () => {
   const source = Buffer.from(`${"a".repeat(10_000)} tail`);

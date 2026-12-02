@@ -1,7 +1,7 @@
-import { finalizeReviewSession } from "../finalize-review.mjs";
-import { runReviewSession } from "../run/review.mjs";
+import finalizeReviewSession from "../finalize-review.mjs";
+import runReviewSession from "../run/review.mjs";
 
-export async function executeRequest({ client, request, controller, options }) {
+async function executeRequest({ client, request, controller, options }) {
   const session = await finalizeReviewSession({
     register: options.register,
     controller,
@@ -19,3 +19,5 @@ export async function executeRequest({ client, request, controller, options }) {
   });
   return session.output;
 }
+
+export { executeRequest as default };

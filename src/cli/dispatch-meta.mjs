@@ -1,7 +1,7 @@
-import { usage } from "./help.mjs";
+import usage from "./help.mjs";
 import { VERSION } from "./version.mjs";
 
-export function dispatchMeta(command, option, output) {
+function dispatchMeta(command, option, output) {
   if (option && ["--help", "-h"].includes(option)) {
     output(usage());
     return true;
@@ -20,3 +20,5 @@ export function dispatchMeta(command, option, output) {
   }
   return false;
 }
+
+export { dispatchMeta as default };

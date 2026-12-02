@@ -1,5 +1,5 @@
 import { PROFILE_NAMES } from "../../profiles/profile/selection.mjs";
-import { parseCommandOptions } from "../options/command-options.mjs";
+import parseCommandOptions from "../options/command-options.mjs";
 
 const validOptions = new Set([
   "--help",
@@ -11,7 +11,7 @@ const validOptions = new Set([
   "--web-search",
 ]);
 
-export function parseProfileArgs(profile, tokens) {
+function parseProfileArgs(profile, tokens) {
   const usage = `Unexpected arguments: ${tokens.join(" ")}`;
   const values = parseCommandOptions(tokens, usage, validOptions, true);
   if (!PROFILE_NAMES.includes(profile)) throw new Error(`Unknown command: ${profile}`);
@@ -28,3 +28,5 @@ export function parseProfileArgs(profile, tokens) {
     add: values.add,
   };
 }
+
+export { parseProfileArgs as default };

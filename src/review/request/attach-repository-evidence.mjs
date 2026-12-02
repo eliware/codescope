@@ -1,11 +1,9 @@
-import {
-  frameRepositoryContent,
-  frameReviewContent,
-  frameReviewInstructions,
-} from "./content-boundary.mjs";
-import { readPrompt } from "../../profiles/prompt-sources/read-content.mjs";
-import { extractTestSpecPromptContext } from "../../test-specs/prompt-context.mjs";
-import { getFunctionToolName } from "./function-tool-name.mjs";
+import frameRepositoryContent from "./content-boundary.mjs";
+import frameReviewContent from "./frame/review/content.mjs";
+import frameReviewInstructions from "./frame/review/instructions.mjs";
+import readPrompt from "../../profiles/prompt-sources/read-content.mjs";
+import extractTestSpecPromptContext from "../../test-specs/extract-test-spec-prompt-context.mjs";
+import getFunctionToolName from "./function-tool-name.mjs";
 
 const PLACEHOLDER = "<combine-mjs here>";
 const CACHEABLE_REVIEW_TOOLS = new Set(["submit_review", "submit_unified_review"]);
@@ -17,7 +15,7 @@ function formatTestSpecDeveloperInstructions(instructions) {
     : "";
 }
 
-export function attachRepositoryEvidence(request, combined) {
+function attachRepositoryEvidence(request, combined) {
   const testSpecContext = extractTestSpecPromptContext(combined);
   const developer = request.input.find((item) => item.role === "developer");
   const content = developer.content.find((item) => item.type === "input_text");
@@ -83,3 +81,5 @@ export function attachRepositoryEvidence(request, combined) {
   ];
   return request;
 }
+
+export { attachRepositoryEvidence as default };

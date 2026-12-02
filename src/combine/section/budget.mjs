@@ -1,4 +1,4 @@
-export function createSectionBudget(initialLength, maxChars) {
+function createSectionBudget(initialLength, maxChars) {
   let usedChars = initialLength;
   let hasEmittedSection = initialLength > 0;
   let exhausted = false;
@@ -21,3 +21,5 @@ export function createSectionBudget(initialLength, maxChars) {
     },
   };
 }
+
+export { createSectionBudget as default };

@@ -1,4 +1,4 @@
-import { writeProviderResult } from "../../../src/review/output/write-provider-output.mjs";
+import writeProviderResult from "../../../src/review/output/write-provider-output.mjs";
 
 test("writes provider output through the writer contract", async () => {
   await expect(

@@ -1,8 +1,7 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import {
+import readBoundedConfigSource, {
   MAX_CONFIG_BYTES,
-  readBoundedConfigSource,
 } from "../../../../src/combine/config/read/bounded-config-source.mjs";
 import { createReadHandle } from "../../../../test-fixtures/read-handle.mjs";
 

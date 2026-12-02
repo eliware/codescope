@@ -1,4 +1,4 @@
-import { throwSessionFailure } from "../../../src/review/review/failure.mjs";
+import throwSessionFailure from "../../../src/review/review/failure.mjs";
 
 test("throws the provider failure without writing a partial result", async () => {
   let wrote = false;

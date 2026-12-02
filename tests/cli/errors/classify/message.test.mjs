@@ -1,4 +1,4 @@
-import { classifyErrorMessage } from "../../../../src/cli/errors/classify/message.mjs";
+import classifyErrorMessage from "../../../../src/cli/errors/classify/message.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("prioritizes timeouts over other classifications and leaves unknown text unclassified", () => {

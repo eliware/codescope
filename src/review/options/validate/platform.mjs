@@ -1,6 +1,6 @@
 const supportedPlatforms = new Set(["linux", "darwin", "freebsd", "win32"]);
 
-export function validateReviewPlatform({ cwd, envFile, platform, environment }) {
+function validateReviewPlatform({ cwd, envFile, platform, environment }) {
   if (typeof cwd !== "string" || !cwd)
     throw new Error("runReview cwd must be a non-empty path string");
   if (envFile !== undefined && (typeof envFile !== "string" || !envFile))
@@ -10,3 +10,5 @@ export function validateReviewPlatform({ cwd, envFile, platform, environment }) 
   if (!environment || typeof environment !== "object" || Array.isArray(environment))
     throw new Error("runReview option environment must be an object");
 }
+
+export { validateReviewPlatform as default };

@@ -1,4 +1,4 @@
-import { readTestSpecApplicability } from "../../../src/combine/test-specs/applicability.mjs";
+import readTestSpecApplicability from "../../../src/combine/test-specs/applicability.mjs";
 
 test("resolves selected Test spec records from eliware.apply", async () => {
   await expect(

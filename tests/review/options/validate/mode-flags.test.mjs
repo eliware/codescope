@@ -1,4 +1,4 @@
-import { validateModeFlags } from "../../../../src/review/options/validate/mode-flags.mjs";
+import validateModeFlags from "../../../../src/review/options/validate/mode-flags.mjs";
 
 test("accepts omitted and boolean mode flags", () => {
   expect(() => validateModeFlags({})).not.toThrow();

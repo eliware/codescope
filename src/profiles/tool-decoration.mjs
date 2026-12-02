@@ -1,5 +1,5 @@
-import { createReviewTool } from "./review-tool.mjs";
-import { createSuggestionTool } from "./suggestion-tool.mjs";
+import createReviewTool from "./review-tool.mjs";
+import createSuggestionTool from "./suggestion-tool.mjs";
 import { SUGGESTION_CATEGORIES } from "./categories.mjs";
 
 export const webSearchTool = {
@@ -8,7 +8,7 @@ export const webSearchTool = {
   search_context_size: "medium",
 };
 
-export function decorateProfilePrompt(promptSource, mode, suggestionCategories, webSearch = false) {
+function decorateProfilePrompt(promptSource, mode, suggestionCategories, webSearch = false) {
   const prompt = structuredClone(promptSource);
   prompt.tools = [
     ...(webSearch ? [webSearchTool] : []),
@@ -32,3 +32,5 @@ export function decorateProfilePrompt(promptSource, mode, suggestionCategories, 
   }
   return prompt;
 }
+
+export { decorateProfilePrompt as default };

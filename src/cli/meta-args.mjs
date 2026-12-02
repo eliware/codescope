@@ -1,7 +1,7 @@
 const HELP = ["-h", "--help"];
 const VERSION = ["-v", "--version"];
 
-export function parseMetaCommand(first, tokens) {
+function parseMetaCommand(first, tokens) {
   const option = tokens[0];
   if (HELP.includes(first)) {
     if (tokens.length) throw new Error(`Unexpected arguments: ${tokens.join(" ")}`);
@@ -27,3 +27,5 @@ export function parseMetaCommand(first, tokens) {
   }
   return undefined;
 }
+
+export { parseMetaCommand as default };

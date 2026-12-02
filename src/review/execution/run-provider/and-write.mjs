@@ -1,7 +1,7 @@
-import { writeProviderResult } from "../../output/write-provider-output.mjs";
-import { runProviderSession } from "./review.mjs";
+import writeProviderResult from "../../output/write-provider-output.mjs";
+import runProviderSession from "./review.mjs";
 
-export async function runProviderAndWrite({
+async function runProviderAndWrite({
   client,
   request,
   signal,
@@ -21,3 +21,5 @@ export async function runProviderAndWrite({
   await writeProviderResult(write, session.output, session.kind);
   return session;
 }
+
+export { runProviderAndWrite as default };

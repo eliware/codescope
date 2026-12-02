@@ -1,6 +1,6 @@
-import { readOptionEntry } from "./read/option-entry.mjs";
+import readOptionEntry from "./read/option-entry.mjs";
 
-export function scanOptionStream(tokens, { keepScalarOptions = false, leadingOnly = false } = {}) {
+function scanOptionStream(tokens, { keepScalarOptions = false, leadingOnly = false } = {}) {
   const add = [];
   const remaining = [];
   const effort = [];
@@ -65,3 +65,5 @@ export function scanOptionStream(tokens, { keepScalarOptions = false, leadingOnl
     consumed: tokens.length - remaining.length,
   };
 }
+
+export { scanOptionStream as default };

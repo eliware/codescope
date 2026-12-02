@@ -1,4 +1,4 @@
-import { readBatches } from "../../src/combine/batches.mjs";
+import readBatches from "../../src/combine/batches.mjs";
 
 test("reads bounded batches and accounts for total size", async () => {
   const result = await readBatches(["a", "b", "c"], {

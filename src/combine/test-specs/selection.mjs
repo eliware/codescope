@@ -1,6 +1,6 @@
-import { isSafeProfileName } from "./is-safe-profile-name.mjs";
+import isSafeProfileName from "./is-safe-profile-name.mjs";
 
-export function selectTestSpecFiles(discoveredFiles, applicability) {
+function selectTestSpecFiles(discoveredFiles, applicability) {
   const { profiles, canonicalPaths } = applicability;
   const selectedPaths = [...profiles]
     .map((profile) => canonicalPaths.get(profile))
@@ -28,3 +28,5 @@ function isSemanticFile(file) {
 function normalizeSeparators(file) {
   return String(file).replaceAll("\\", "/");
 }
+
+export { selectTestSpecFiles as default };

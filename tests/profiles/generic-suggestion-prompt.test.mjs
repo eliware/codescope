@@ -1,4 +1,4 @@
-import { createGenericSuggestionPrompt } from "../../src/profiles/generic-suggestion-prompt.mjs";
+import createGenericSuggestionPrompt from "../../src/profiles/generic-suggestion-prompt.mjs";
 
 test("creates a generic suggestion prompt for the requested profile", () => {
   const prompt = createGenericSuggestionPrompt("architecture");

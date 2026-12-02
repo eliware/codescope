@@ -1,7 +1,8 @@
-import { frameCustomPrompt, frameRepositoryContent } from "./request/content-boundary.mjs";
+import frameCustomPrompt from "./request/frame/custom-prompt.mjs";
+import frameRepositoryContent from "./request/content-boundary.mjs";
 import { webSearchTool } from "../profiles/tool-decoration.mjs";
 
-export function preparePlainTextRequest(request, plainText, combined, webSearch = false) {
+function preparePlainTextRequest(request, plainText, combined, webSearch = false) {
   if (typeof plainText !== "string" || !plainText.trim())
     throw new Error("Custom prompt must be a non-empty string");
   request = structuredClone(request);
@@ -18,3 +19,5 @@ export function preparePlainTextRequest(request, plainText, combined, webSearch 
   delete request.parallel_tool_calls;
   return request;
 }
+
+export { preparePlainTextRequest as default };

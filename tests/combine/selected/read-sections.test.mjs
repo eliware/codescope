@@ -1,4 +1,4 @@
-import { readSelectedSections } from "../../../src/combine/selected/read-sections.mjs";
+import readSelectedSections from "../../../src/combine/selected/read-sections.mjs";
 
 test("reads requested source categories in implementation, test, and docs order", async () => {
   const requests = [];

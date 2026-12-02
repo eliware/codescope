@@ -1,4 +1,6 @@
-import { isCodeExtension, matchesFile, TEST_FILE_PATTERN } from "../../src/find/extensions.mjs";
+import { TEST_FILE_PATTERN } from "../../src/find/extensions.mjs";
+import isCodeExtension from "../../src/find/extensions.mjs";
+import matchesFile from "../../src/find/matches-file.mjs";
 test("recognizes supported implementation extensions", () => {
   expect(isCodeExtension(".mjs")).toBe(true);
   expect(isCodeExtension(".ts")).toBe(true);

@@ -1,7 +1,7 @@
-import { isPromptOption } from "./option-policy.mjs";
-import { normalizeTrailingPromptOptions } from "../normalize-trailing-prompt-options.mjs";
+import isPromptOption from "./option-policy.mjs";
+import normalizeTrailingPromptOptions from "../normalize-trailing-prompt-options.mjs";
 
-export function partitionPromptArgs(args) {
+function partitionPromptArgs(args) {
   const delimiter = args.indexOf("--");
   const optionArgs =
     delimiter < 0
@@ -13,3 +13,5 @@ export function partitionPromptArgs(args) {
     optionArgs,
   };
 }
+
+export { partitionPromptArgs as default };

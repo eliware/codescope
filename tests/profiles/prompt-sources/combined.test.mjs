@@ -1,5 +1,5 @@
-import { createCombinedPromptSources } from "../../../src/profiles/prompt-sources/combined.mjs";
-import { createProfilePrompt } from "../../../src/profiles/prompt/sources.mjs";
+import createCombinedPromptSources from "../../../src/profiles/prompt-sources/combined.mjs";
+import createProfilePrompt from "../../../src/profiles/prompt/sources.mjs";
 
 test("builds combined and release prompt sources from the all-profile prompt", () => {
   let options;

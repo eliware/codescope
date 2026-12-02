@@ -1,6 +1,6 @@
-import { createReviewSession } from "../create-review-context.mjs";
+import createReviewSession from "../create-review-context.mjs";
 
-export function createRequest(options, combined) {
+function createRequest(options, combined) {
   return createReviewSession({
     prompt: options.prompt,
     combined,
@@ -10,3 +10,5 @@ export function createRequest(options, combined) {
     add: options.add,
   });
 }
+
+export { createRequest as default };

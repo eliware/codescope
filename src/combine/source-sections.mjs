@@ -1,8 +1,8 @@
-import { combineFiles } from "./files.mjs";
-import { createSectionBudget } from "./section/budget.mjs";
-import { joinCombinedSections } from "./combined-source.mjs";
+import combineFiles from "./files.mjs";
+import createSectionBudget from "./section/budget.mjs";
+import joinCombinedSections from "./combined-source.mjs";
 
-export async function collectSourceSections(root, options, inventory, initialSections = []) {
+async function collectSourceSections(root, options, inventory, initialSections = []) {
   const maxChars = options.maxChars ?? Number.POSITIVE_INFINITY;
   const budget = createSectionBudget(joinCombinedSections(initialSections).length, maxChars);
   const sections = {};
@@ -21,3 +21,5 @@ export async function collectSourceSections(root, options, inventory, initialSec
   await collect("tests", [".js", ".mjs", ".cjs", ".ts"], { testsOnly: true });
   return sections;
 }
+
+export { collectSourceSections as default };

@@ -1,4 +1,4 @@
-import { iterateErrorChain } from "../../../../src/cli/errors/cause-chain/iterate-error-chain.mjs";
+import iterateErrorChain from "../../../../src/cli/errors/cause-chain/iterate-error-chain.mjs";
 
 test("iterates each unique error cause once, including cyclic chains", () => {
   const first = new Error("first");

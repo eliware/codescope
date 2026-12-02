@@ -1,4 +1,4 @@
-import { runReviewSession } from "../../../src/review/run/review.mjs";
+import runReviewSession from "../../../src/review/run/review.mjs";
 
 const request = {
   model: "gpt-5.6-luna",

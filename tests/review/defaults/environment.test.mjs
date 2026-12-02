@@ -1,4 +1,4 @@
-import { createEnvironmentDefaults } from "../../../src/review/defaults/environment.mjs";
+import createEnvironmentDefaults from "../../../src/review/defaults/environment.mjs";
 
 test("creates environment defaults", () => {
   expect(createEnvironmentDefaults()).toMatchObject({

@@ -1,5 +1,7 @@
-import { formatUsageMetadata } from "./format-usage-metadata.mjs";
+import formatUsageMetadata from "./format-usage-metadata.mjs";
 
-export function formatSingleRequestUsage(output, response, model) {
+function formatSingleRequestUsage(output, response, model) {
   return `${output}\n${formatUsageMetadata(response, model)}`;
 }
+
+export { formatSingleRequestUsage as default };

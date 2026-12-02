@@ -1,4 +1,4 @@
-import { walkDirectories } from "../../src/find/walk.mjs";
+import walkDirectories from "../../src/find/walk.mjs";
 
 test("walks directories, skips entries, and reports files", async () => {
   const files = [];

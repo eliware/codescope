@@ -1,8 +1,8 @@
-import { readPackageJsonContent } from "./read/package-json-content.mjs";
-import { parsePackageJson } from "./parse-package-json.mjs";
-import { isSafeProfileName } from "./is-safe-profile-name.mjs";
+import readPackageJsonContent from "./read/package-json-content.mjs";
+import parsePackageJson from "./parse-package-json.mjs";
+import isSafeProfileName from "./is-safe-profile-name.mjs";
 
-export async function readTestSpecApplicability(root, options = {}) {
+async function readTestSpecApplicability(root, options = {}) {
   const source = await readPackageJsonContent(root, options);
   if (source === null || source.kind !== "available") return source;
   const parsed = parsePackageJson(source.contents);
@@ -24,3 +24,5 @@ export async function readTestSpecApplicability(root, options = {}) {
     canonicalPaths: new Map(apply.map((name) => [name, `${name}-semantic.yaml`])),
   };
 }
+
+export { readTestSpecApplicability as default };

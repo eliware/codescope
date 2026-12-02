@@ -1,4 +1,4 @@
-import { createReviewPromptSources } from "../../../src/profiles/prompt-sources/review.mjs";
+import createReviewPromptSources from "../../../src/profiles/prompt-sources/review.mjs";
 
 test("registers the review-family prompt sources", () => {
   const profilePrompt = (focus) => ({ focus });

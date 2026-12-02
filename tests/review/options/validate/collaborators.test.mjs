@@ -1,4 +1,4 @@
-import { validateReviewCollaborators } from "../../../../src/review/options/validate/collaborators.mjs";
+import validateReviewCollaborators from "../../../../src/review/options/validate/collaborators.mjs";
 
 const valid = {
   write: () => {},

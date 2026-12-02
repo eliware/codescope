@@ -1,9 +1,9 @@
 import { lstat, readdir } from "node:fs/promises";
 import path from "node:path";
-import { findFiles } from "../../find/files.mjs";
-import { isGeneratedArtifactPath } from "../content-path.mjs";
+import findFiles from "../../find/files.mjs";
+import isGeneratedArtifactPath from "../content-path.mjs";
 
-export async function discoverTestSpecFiles(
+async function discoverTestSpecFiles(
   testRoot,
   { readDirectory, inspectRoot = lstat, platform = process.platform } = {},
 ) {
@@ -30,3 +30,5 @@ export async function discoverTestSpecFiles(
     throw new Error(`Cannot find Test specification data: ${String(cause)}`, { cause });
   }
 }
+
+export { discoverTestSpecFiles as default };

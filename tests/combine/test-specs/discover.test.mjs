@@ -1,5 +1,5 @@
 import path from "node:path";
-import { discoverTestSpecFiles } from "../../../src/combine/test-specs/discover.mjs";
+import discoverTestSpecFiles from "../../../src/combine/test-specs/discover.mjs";
 
 test("reports a Test-spec discovery failure with context", async () => {
   await expect(

@@ -1,9 +1,10 @@
-import { readBatches } from "./batches.mjs";
-import { readConfigEntry } from "./config/read-config/entry.mjs";
-import { isAbsolutePortablePath, selectConfigFiles } from "./config/paths.mjs";
-import { validateScanRoot } from "../find/root-policy.mjs";
+import readBatches from "./batches.mjs";
+import readConfigEntry from "./config/read-config/entry.mjs";
+import isAbsolutePortablePath from "./config/paths.mjs";
+import selectConfigFiles from "./config/select-config-files.mjs";
+import validateScanRoot from "../find/root-policy.mjs";
 
-export async function combineConfigFiles(
+async function combineConfigFiles(
   root,
   { inventory, readFileContents, inspectFile, concurrency = 8, platform = process.platform } = {},
 ) {
@@ -24,3 +25,5 @@ export async function combineConfigFiles(
   const included = sections.filter(Boolean);
   return included.length ? `===== repository configuration =====\n${included.join("\n")}` : "";
 }
+
+export { combineConfigFiles as default };

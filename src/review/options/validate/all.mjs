@@ -1,9 +1,9 @@
 import process from "node:process";
-import { validateReviewScalars } from "./scalars.mjs";
-import { validateReviewCollaborators } from "./collaborators.mjs";
-import { validateReviewPlatform } from "./platform.mjs";
+import validateReviewScalars from "./scalars.mjs";
+import validateReviewCollaborators from "./collaborators.mjs";
+import validateReviewPlatform from "./platform.mjs";
 
-export function validateReviewOptions(
+function validateReviewOptions(
   cwd,
   {
     maxSourceChars,
@@ -37,3 +37,5 @@ export function validateReviewOptions(
     inspectFile,
   });
 }
+
+export { validateReviewOptions as default };

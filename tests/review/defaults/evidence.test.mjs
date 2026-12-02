@@ -1,5 +1,5 @@
 import path from "node:path";
-import { createEvidenceDefaults } from "../../../src/review/defaults/evidence.mjs";
+import createEvidenceDefaults from "../../../src/review/defaults/evidence.mjs";
 
 test("creates evidence defaults", () => {
   expect(createEvidenceDefaults()).toMatchObject({

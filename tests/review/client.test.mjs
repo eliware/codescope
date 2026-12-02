@@ -1,4 +1,4 @@
-import { initializeReviewClient } from "../../src/review/client.mjs";
+import initializeReviewClient from "../../src/review/client.mjs";
 
 test("initializes the provider client with the token", () => {
   const client = {};

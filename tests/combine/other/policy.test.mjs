@@ -1,4 +1,4 @@
-import { isIncludedContent } from "../../../src/combine/other/policy.mjs";
+import isIncludedContent from "../../../src/combine/other/policy.mjs";
 
 test.each([
   "config.json",

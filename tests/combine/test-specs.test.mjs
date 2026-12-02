@@ -1,6 +1,6 @@
 import path from "node:path";
-import { combineTestSpecs } from "../../src/combine/test-specs.mjs";
-import { extractTestSpecPromptContext } from "../../src/test-specs/prompt-context.mjs";
+import combineTestSpecs from "../../src/combine/test-specs.mjs";
+import extractTestSpecPromptContext from "../../src/test-specs/extract-test-spec-prompt-context.mjs";
 
 const regularFile = async () => ({ isFile: () => true, isSymbolicLink: () => false });
 

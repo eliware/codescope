@@ -1,8 +1,8 @@
 import { fs } from "@eliware/common";
-import { combineFiles } from "../../combine/files.mjs";
+import combineFiles from "../../combine/files.mjs";
 import { lstat } from "node:fs/promises";
 
-export function createEvidenceDefaults() {
+function createEvidenceDefaults() {
   return {
     combine: (root, options) => combineFiles(root, [".js", ".mjs", ".cjs", ".ts"], options),
     maxSourceChars: 3_000_000,
@@ -10,3 +10,5 @@ export function createEvidenceDefaults() {
     readFile: fs.promises.readFile,
   };
 }
+
+export { createEvidenceDefaults as default };

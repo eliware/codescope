@@ -1,4 +1,4 @@
-import { validateModelOption } from "../../../../src/review/options/validate/model-option.mjs";
+import validateModelOption from "../../../../src/review/options/validate/model-option.mjs";
 
 test("accepts configured models and an omitted model", () => {
   expect(() => validateModelOption(undefined)).not.toThrow();

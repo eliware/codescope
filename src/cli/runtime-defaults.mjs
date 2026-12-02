@@ -1,5 +1,7 @@
-import { createDefaultWriter } from "./default-writer.mjs";
+import createDefaultWriter from "./default-writer.mjs";
 
-export function createCliRuntimeDefaults() {
+function createCliRuntimeDefaults() {
   return { output: console.log, error: console.error, write: createDefaultWriter() };
 }
+
+export { createCliRuntimeDefaults as default };

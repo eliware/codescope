@@ -1,4 +1,4 @@
-import { classifyEntry } from "../../src/find/entry-types.mjs";
+import classifyEntry from "../../src/find/entry-types.mjs";
 
 test("classifies symlinks as skipped before inspecting their target type", () => {
   expect(classifyEntry({ isSymbolicLink: () => true }, "src")).toEqual({ skip: true });

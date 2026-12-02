@@ -1,4 +1,4 @@
-import { createAnalysisPromptSources } from "../../../src/profiles/prompt-sources/analysis.mjs";
+import createAnalysisPromptSources from "../../../src/profiles/prompt-sources/analysis.mjs";
 
 test("registers the priority prompt variants and exposes the analysis factory", () => {
   const result = createAnalysisPromptSources((focus) => ({ focus }));

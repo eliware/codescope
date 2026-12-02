@@ -1,9 +1,9 @@
-import { requestProviderResponse } from "../../provider/request.mjs";
-import { responseText } from "../../../response/provider-text.mjs";
-import { readReasoningSummary } from "../../../response/read/reasoning-summary.mjs";
-import { createSessionResult } from "../../review/result.mjs";
-import { formatSingleRequestUsage } from "../../usage-reporting.mjs";
-import { getFunctionToolName } from "../../request/function-tool-name.mjs";
+import requestProviderResponse from "../../provider/request.mjs";
+import responseText from "../../../response/provider-text.mjs";
+import readReasoningSummary from "../../../response/read/reasoning-summary.mjs";
+import createSessionResult from "../../review/result.mjs";
+import formatSingleRequestUsage from "../../usage-reporting.mjs";
+import getFunctionToolName from "../../request/function-tool-name.mjs";
 
 const findingReviewTools = new Set(["submit_review", "submit_unified_review"]);
 const findingReviewDebugMarkers = {
@@ -11,14 +11,7 @@ const findingReviewDebugMarkers = {
   response: "--- REVIEW RESPONSE ---",
 };
 
-export async function runProviderSession({
-  client,
-  request,
-  signal,
-  usage,
-  plainText,
-  debugRequest,
-}) {
+async function runProviderSession({ client, request, signal, usage, plainText, debugRequest }) {
   const isFindingReview =
     plainText === undefined && findingReviewTools.has(getFunctionToolName(request));
   const providerResponse = await requestProviderResponse(
@@ -48,3 +41,5 @@ export async function runProviderSession({
     providerResponse,
   );
 }
+
+export { runProviderSession as default };

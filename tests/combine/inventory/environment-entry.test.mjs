@@ -1,9 +1,7 @@
-import {
-  formatEnvironmentFileEntry,
-  getEnvironmentFileGitStatus,
-  isEnvironmentFile,
-  runGitCommand,
-} from "../../../src/combine/inventory/environment-entry.mjs";
+import formatEnvironmentFileEntry from "../../../src/combine/inventory/format-environment-file-entry.mjs";
+import getEnvironmentFileGitStatus from "../../../src/combine/inventory/get-environment-file-git-status.mjs";
+import isEnvironmentFile from "../../../src/combine/inventory/environment-entry.mjs";
+import runGitCommand from "../../../src/combine/inventory/run-git-command.mjs";
 import { jest } from "@jest/globals";
 
 test.each([".env", ".env.local", "nested/.ENV.production"])(

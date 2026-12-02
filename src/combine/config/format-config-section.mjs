@@ -1,6 +1,6 @@
 const MAX_CONFIG_LINES = 200;
 
-export function formatConfigSection(relativePath, { text, byteTruncated }) {
+function formatConfigSection(relativePath, { text, byteTruncated }) {
   const lines = text.split(/\r\n|\r|\n/u);
   if (lines.at(-1) === "") lines.pop();
   const lineTruncated = lines.length > MAX_CONFIG_LINES;
@@ -17,3 +17,5 @@ export function formatConfigSection(relativePath, { text, byteTruncated }) {
     );
   return `===== ${relativePath} =====\n${body.join("\n")}\n`;
 }
+
+export { formatConfigSection as default };

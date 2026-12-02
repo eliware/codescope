@@ -1,4 +1,4 @@
-import { assertCompleteWrite } from "../../../src/review/output/validate-write-result.mjs";
+import assertCompleteWrite from "../../../src/review/output/validate-write-result.mjs";
 
 test("accepts an exact writer result", () => {
   expect(() => assertCompleteWrite({ written: 3 }, "abc")).not.toThrow();

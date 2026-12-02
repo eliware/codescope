@@ -1,4 +1,4 @@
-import { classifyConfigurationMessage } from "../../../../src/cli/errors/classify/configuration.mjs";
+import classifyConfigurationMessage from "../../../../src/cli/errors/classify/configuration.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("classifies local credential configuration errors", () => {

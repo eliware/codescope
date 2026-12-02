@@ -1,4 +1,4 @@
-export function validateReviewCollaborators({
+function validateReviewCollaborators({
   write,
   readFile,
   combine,
@@ -14,3 +14,5 @@ export function validateReviewCollaborators({
   if (inspectFile !== undefined && typeof inspectFile !== "function")
     throw new Error("runReview option inspectFile must be a function");
 }
+
+export { validateReviewCollaborators as default };

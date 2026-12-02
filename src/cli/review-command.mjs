@@ -1,8 +1,8 @@
-import { runPromptCommand } from "./prompt/command.mjs";
-import { runProfileCommand } from "./profile/command.mjs";
-import { readPrompt } from "../profiles/prompt-sources/read-content.mjs";
+import runPromptCommand from "./prompt/command.mjs";
+import runProfileCommand from "./profile/command.mjs";
+import readPrompt from "../profiles/prompt-sources/read-content.mjs";
 
-export async function runReviewCommand(
+async function runReviewCommand(
   command,
   {
     mode = "review",
@@ -63,3 +63,5 @@ export async function runReviewCommand(
     add,
   });
 }
+
+export { runReviewCommand as default };

@@ -1,4 +1,4 @@
-import { serializeOutput } from "../../src/review/serialize-output.mjs";
+import serializeOutput from "../../src/review/serialize-output.mjs";
 
 test("serializes unsupported primitive values safely", () => {
   expect(serializeOutput(1n)).toBe('{"type":"bigint","value":"1"}');

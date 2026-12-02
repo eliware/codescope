@@ -1,6 +1,6 @@
-import { frameTestSpecPromptContext } from "../../test-specs/prompt-context.mjs";
+import frameTestSpecPromptContext from "../../test-specs/prompt-context.mjs";
 
-export function formatTestSpecEvidence(result) {
+function formatTestSpecEvidence(result) {
   if (result.status === "checkout-unavailable")
     return frameTestSpecPromptContext(
       `${selectionText(result.profiles)}Adjacent eliware/test checkout is not supplied. The convention requirements are unknown.`,
@@ -52,3 +52,5 @@ function formatList(values) {
   if (values.length === 2) return `${values[0]} and ${values[1]}`;
   return `${values.slice(0, -1).join(", ")}, and ${values.at(-1)}`;
 }
+
+export { formatTestSpecEvidence as default };

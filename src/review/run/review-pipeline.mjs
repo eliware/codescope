@@ -1,10 +1,10 @@
-import { createSetupFailure } from "../setup-failure.mjs";
-import { collectAndPrepare } from "../pipeline/collect-and-prepare.mjs";
-import { createRequest } from "../pipeline/create-request.mjs";
-import { executeRequest } from "../pipeline/execute-request.mjs";
-import { runReviewPhase } from "../pipeline/write-phase-failure.mjs";
+import createSetupFailure from "../setup-failure.mjs";
+import collectAndPrepare from "../pipeline/collect-and-prepare.mjs";
+import createRequest from "../pipeline/create-request.mjs";
+import executeRequest from "../pipeline/execute-request.mjs";
+import runReviewPhase from "../pipeline/run-review-phase.mjs";
 
-export async function runReviewPipeline(cwd, options) {
+async function runReviewPipeline(cwd, options) {
   const prepared = await runReviewPhase(() => collectAndPrepare(cwd, options), {
     createFailure: createSetupFailure,
   });
@@ -17,3 +17,5 @@ export async function runReviewPipeline(cwd, options) {
     {},
   );
 }
+
+export { runReviewPipeline as default };

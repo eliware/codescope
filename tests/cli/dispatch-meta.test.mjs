@@ -1,4 +1,4 @@
-import { dispatchMeta } from "../../src/cli/dispatch-meta.mjs";
+import dispatchMeta from "../../src/cli/dispatch-meta.mjs";
 
 test("dispatches help and version metadata", () => {
   const output = [];

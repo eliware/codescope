@@ -1,4 +1,4 @@
-export function createSetupFailure(cause) {
+function createSetupFailure(cause) {
   let message;
   try {
     message = cause instanceof Error ? cause.message : String(cause);
@@ -7,3 +7,5 @@ export function createSetupFailure(cause) {
   }
   return new Error(`CodeScope setup failed: ${message}`, { cause });
 }
+
+export { createSetupFailure as default };

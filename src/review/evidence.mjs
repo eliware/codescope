@@ -1,6 +1,6 @@
 import { fs } from "@eliware/common";
 
-export async function collectReviewEvidence({
+async function collectReviewEvidence({
   cwd,
   combine,
   readDirectory,
@@ -17,3 +17,5 @@ export async function collectReviewEvidence({
   });
   return { combined };
 }
+
+export { collectReviewEvidence as default };

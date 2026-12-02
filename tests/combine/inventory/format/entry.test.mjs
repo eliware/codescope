@@ -1,4 +1,4 @@
-import { formatInventoryEntry } from "../../../../src/combine/inventory/format/entry.mjs";
+import formatInventoryEntry from "../../../../src/combine/inventory/format/entry.mjs";
 
 test("formats complete inventory metadata", () => {
   expect(formatInventoryEntry("notes.txt", { bytes: Buffer.from("hello"), truncated: false })).toBe(

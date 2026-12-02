@@ -1,5 +1,7 @@
-import { combineFiles } from "./files.mjs";
+import combineFiles from "./files.mjs";
 
-export function combineYamlFiles(root, options = {}) {
+function combineYamlFiles(root, options = {}) {
   return combineFiles(root, [".yaml", ".yml"], options);
 }
+
+export { combineYamlFiles as default };

@@ -1,7 +1,7 @@
-import { loadEnv } from "../dotenv/parser.mjs";
-import { readReviewEnvironmentFile } from "./file.mjs";
+import loadEnv from "../dotenv/parser.mjs";
+import readReviewEnvironmentFile from "./file.mjs";
 
-export async function loadEnvironmentFile({ envFile, envFileExplicit, openEnvFile, inspectFile }) {
+async function loadEnvironmentFile({ envFile, envFileExplicit, openEnvFile, inspectFile }) {
   const envText = await readReviewEnvironmentFile({
     envFile,
     envFileExplicit,
@@ -12,3 +12,5 @@ export async function loadEnvironmentFile({ envFile, envFileExplicit, openEnvFil
   loadEnv(envText, fileEnvironment);
   return fileEnvironment;
 }
+
+export { loadEnvironmentFile as default };

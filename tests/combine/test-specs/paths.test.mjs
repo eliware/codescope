@@ -1,8 +1,6 @@
 import path from "node:path";
-import {
-  normalizeTestSpecPath,
-  resolveTestSpecPath,
-} from "../../../src/combine/test-specs/paths.mjs";
+import normalizeTestSpecPath from "../../../src/combine/test-specs/paths.mjs";
+import resolveTestSpecPath from "../../../src/combine/test-specs/resolve-test-spec-path.mjs";
 
 test("normalizes Test spec paths and resolves platform-specific targets", () => {
   expect(normalizeTestSpecPath("General\\Spec.YAML")).toBe("general/spec.yaml");

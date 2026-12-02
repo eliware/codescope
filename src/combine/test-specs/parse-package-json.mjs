@@ -1,4 +1,4 @@
-export function parsePackageJson(contents) {
+function parsePackageJson(contents) {
   let packageJson;
   try {
     packageJson = JSON.parse(contents);
@@ -9,3 +9,5 @@ export function parsePackageJson(contents) {
     return { kind: "invalid", reason: "package.json must contain an object" };
   return { kind: "available", packageJson };
 }
+
+export { parsePackageJson as default };

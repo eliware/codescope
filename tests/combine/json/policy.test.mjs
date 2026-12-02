@@ -1,4 +1,4 @@
-import { isIncludedJson } from "../../../src/combine/json/policy.mjs";
+import isIncludedJson from "../../../src/combine/json/policy.mjs";
 
 test("includes repository JSON except package metadata and lockfiles", () => {
   expect(isIncludedJson("root.json")).toBe(true);

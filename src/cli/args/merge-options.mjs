@@ -1,4 +1,4 @@
-export function mergeCommandOptions(parsed, values) {
+function mergeCommandOptions(parsed, values) {
   if (values.effort !== undefined && parsed.effort !== undefined)
     throw new Error("Only one `--effort` option is allowed");
   if (values.model !== undefined && parsed.model !== undefined)
@@ -25,3 +25,5 @@ export function mergeCommandOptions(parsed, values) {
     add: [...values.add, ...parsed.add],
   };
 }
+
+export { mergeCommandOptions as default };

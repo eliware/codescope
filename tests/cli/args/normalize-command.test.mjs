@@ -1,4 +1,4 @@
-import { normalizeCommand } from "../../../src/cli/args/normalize-command.mjs";
+import normalizeCommand from "../../../src/cli/args/normalize-command.mjs";
 
 test("adds shared option values to a parsed command", () => {
   expect(

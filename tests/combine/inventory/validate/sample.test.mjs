@@ -1,4 +1,4 @@
-import { validateInventorySample } from "../../../../src/combine/inventory/validate/sample.mjs";
+import validateInventorySample from "../../../../src/combine/inventory/validate/sample.mjs";
 
 test("normalizes a valid bounded sample", () => {
   expect(validateInventorySample({ data: "notes", truncated: false })).toEqual({

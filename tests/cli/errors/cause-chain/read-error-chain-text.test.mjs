@@ -1,4 +1,4 @@
-import { readErrorChainText } from "../../../../src/cli/errors/cause-chain/read-error-chain-text.mjs";
+import readErrorChainText from "../../../../src/cli/errors/cause-chain/read-error-chain-text.mjs";
 
 test("joins Error and message-shaped cause text", () => {
   const cause = Object.assign(new Error("outer"), {

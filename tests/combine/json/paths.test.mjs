@@ -1,5 +1,5 @@
 import path from "node:path";
-import { resolveJsonPath } from "../../../src/combine/json/paths.mjs";
+import resolveJsonPath from "../../../src/combine/json/paths.mjs";
 
 test("rejects JSON paths outside the review root", () => {
   expect(() => resolveJsonPath("/repo", "../outside.json", path.posix)).toThrow(

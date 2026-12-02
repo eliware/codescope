@@ -1,6 +1,6 @@
-import { loadReviewEnvironment } from "./environment.mjs";
+import loadReviewEnvironment from "./environment.mjs";
 
-export async function resolveReviewSetup({
+async function resolveReviewSetup({
   envFile,
   envFileExplicit,
   openEnvFile,
@@ -18,3 +18,5 @@ export async function resolveReviewSetup({
   if (!token) throw new Error("OPENAI_API_TOKEN is missing from ~/.codescope or the environment");
   return { token };
 }
+
+export { resolveReviewSetup as default };

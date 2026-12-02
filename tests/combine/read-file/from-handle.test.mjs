@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import path from "node:path";
-import { readFileFromHandle } from "../../../src/combine/read-file/from-handle.mjs";
+import readFileFromHandle from "../../../src/combine/read-file/from-handle.mjs";
 import { createReadHandle } from "../../../test-fixtures/read-handle.mjs";
 
 test("reads through an opened handle and closes it", async () => {

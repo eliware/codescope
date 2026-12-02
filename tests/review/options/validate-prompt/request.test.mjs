@@ -1,4 +1,4 @@
-import { validatePromptRequest } from "../../../../src/review/options/validate-prompt/request.mjs";
+import validatePromptRequest from "../../../../src/review/options/validate-prompt/request.mjs";
 
 test("rejects prompt requests combined with usage or dry-run", () => {
   expect(() => validatePromptRequest({ plainText: "question", usage: true })).toThrow(

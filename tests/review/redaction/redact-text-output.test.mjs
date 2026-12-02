@@ -1,5 +1,4 @@
-import {
-  redactTextOutput,
+import redactTextOutput, {
   MAX_REDACTED_TEXT_LENGTH,
 } from "../../../src/review/redaction/redact-text-output.mjs";
 

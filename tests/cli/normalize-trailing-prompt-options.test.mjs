@@ -1,4 +1,4 @@
-import { normalizeTrailingPromptOptions } from "../../src/cli/normalize-trailing-prompt-options.mjs";
+import normalizeTrailingPromptOptions from "../../src/cli/normalize-trailing-prompt-options.mjs";
 
 test("normalizes separated model and effort options", () => {
   expect(normalizeTrailingPromptOptions(["--effort", "low", "--model=gpt-6-luna"])).toEqual([

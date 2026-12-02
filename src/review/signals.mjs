@@ -1,4 +1,4 @@
-export function registerReviewSignals(register, controller) {
+function registerReviewSignals(register, controller) {
   try {
     return register({
       exit: false,
@@ -15,3 +15,5 @@ export function registerReviewSignals(register, controller) {
     );
   }
 }
+
+export { registerReviewSignals as default };

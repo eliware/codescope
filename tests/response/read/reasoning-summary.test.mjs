@@ -1,4 +1,4 @@
-import { readReasoningSummary } from "../../../src/response/read/reasoning-summary.mjs";
+import readReasoningSummary from "../../../src/response/read/reasoning-summary.mjs";
 
 test("reads text from reasoning summary parts", () => {
   const response = {

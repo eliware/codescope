@@ -1,4 +1,5 @@
-import { createProfilePrompt, getPromptSource } from "../../../src/profiles/prompt/sources.mjs";
+import createProfilePrompt from "../../../src/profiles/prompt/sources.mjs";
+import getPromptSource from "../../../src/profiles/prompt/get-prompt-source.mjs";
 
 test("owns profile prompt-source registration", () => {
   for (const profile of [

@@ -1,4 +1,4 @@
-import { collectReviewEvidence } from "../../src/review/evidence.mjs";
+import collectReviewEvidence from "../../src/review/evidence.mjs";
 
 test("assembles repository evidence through injected collaborators", async () => {
   const result = await collectReviewEvidence({

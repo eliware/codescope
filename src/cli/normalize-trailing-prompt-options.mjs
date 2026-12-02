@@ -3,7 +3,7 @@ const DELIMITER_ERROR = [
   "fort=..., --model=..., --debug-request, or --web-search may follow --",
 ].join("");
 
-export function normalizeTrailingPromptOptions(tokens) {
+function normalizeTrailingPromptOptions(tokens) {
   const options = [];
   for (let index = 0; index < tokens.length; index += 1) {
     const token = tokens[index];
@@ -23,3 +23,5 @@ export function normalizeTrailingPromptOptions(tokens) {
   }
   return options;
 }
+
+export { normalizeTrailingPromptOptions as default };

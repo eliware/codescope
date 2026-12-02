@@ -1,4 +1,4 @@
-import { readScalar } from "../../../../src/cli/options/read/scalar.mjs";
+import readScalar from "../../../../src/cli/options/read/scalar.mjs";
 
 test("reads separated and equals-form scalar values", () => {
   expect(readScalar(["--effort", "low"], 0)).toEqual({

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import { readFileUpToLimit } from "../../../src/combine/read-file/up-to-limit.mjs";
+import readFileUpToLimit from "../../../src/combine/read-file/up-to-limit.mjs";
 import { MAX_OTHER_FILE_BYTES } from "../../../src/combine/other/policy.mjs";
 import { createReadHandle } from "../../../test-fixtures/read-handle.mjs";
 

@@ -1,4 +1,4 @@
-import { resolveReviewSetup } from "../../src/review/setup.mjs";
+import resolveReviewSetup from "../../src/review/setup.mjs";
 import { createEnvironmentReader } from "../../test-fixtures/environment-file-handle.mjs";
 
 const openEnvFile = async () => ({

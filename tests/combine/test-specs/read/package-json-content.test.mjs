@@ -1,6 +1,6 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import { readPackageJsonContent } from "../../../../src/combine/test-specs/read/package-json-content.mjs";
+import readPackageJsonContent from "../../../../src/combine/test-specs/read/package-json-content.mjs";
 
 test("calls an injected reader with the package path and byte limit", async () => {
   const readPackageJson = jest.fn(async () => "{}");

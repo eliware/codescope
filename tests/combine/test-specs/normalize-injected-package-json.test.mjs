@@ -1,4 +1,4 @@
-import { normalizeInjectedPackageJson } from "../../../src/combine/test-specs/normalize-injected-package-json.mjs";
+import normalizeInjectedPackageJson from "../../../src/combine/test-specs/normalize-injected-package-json.mjs";
 
 test.each(["{}", { data: "{}", truncated: false }])(
   "normalizes valid injected package content",

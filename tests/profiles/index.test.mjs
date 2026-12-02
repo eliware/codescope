@@ -1,4 +1,4 @@
-import { getProfile } from "../../src/profiles/index.mjs";
+import getProfile from "../../src/profiles/index.mjs";
 
 test("composes one public profile for each supported mode", () => {
   const review = getProfile("architecture", "review");

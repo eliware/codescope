@@ -1,4 +1,4 @@
-export function validatePromptShape(prompt) {
+function validatePromptShape(prompt) {
   if (!prompt || typeof prompt !== "object" || Array.isArray(prompt))
     throw new Error("Prompt option must be a top-level object");
   if (!Array.isArray(prompt.input)) throw new Error("prompt.json must define input as an array");
@@ -26,3 +26,5 @@ export function validatePromptShape(prompt) {
   if (developers[0].content.filter((part) => part.type === "input_text").length !== 1)
     throw new Error("prompt developer message must contain exactly one input_text content item");
 }
+
+export { validatePromptShape as default };

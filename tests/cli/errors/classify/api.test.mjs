@@ -1,4 +1,4 @@
-import { classifyApiMessage } from "../../../../src/cli/errors/classify/api.mjs";
+import classifyApiMessage from "../../../../src/cli/errors/classify/api.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("classifies provider API failures", () => {

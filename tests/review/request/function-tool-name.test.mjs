@@ -1,4 +1,4 @@
-import { getFunctionToolName } from "../../../src/review/request/function-tool-name.mjs";
+import getFunctionToolName from "../../../src/review/request/function-tool-name.mjs";
 
 test("returns the named tool from an explicit function choice", () => {
   expect(getFunctionToolName({ tool_choice: { name: "chosen" } })).toBe("chosen");

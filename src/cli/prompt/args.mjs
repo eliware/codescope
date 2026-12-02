@@ -1,8 +1,8 @@
-import { parseOptionValues } from "../options/parse-values.mjs";
-import { scanOptionStream } from "../options/scan-option-stream.mjs";
-import { partitionPromptArgs } from "./partition.mjs";
+import parseOptionValues from "../options/parse-values.mjs";
+import scanOptionStream from "../options/scan-option-stream.mjs";
+import partitionPromptArgs from "./partition.mjs";
 
-export function parsePromptArgs(args) {
+function parsePromptArgs(args) {
   const delimiter = args.indexOf("--");
   const optionBoundary = delimiter < 0 ? args.length : delimiter;
   const additions = scanOptionStream(args.slice(0, optionBoundary), { keepScalarOptions: true });
@@ -29,3 +29,5 @@ export function parsePromptArgs(args) {
     add: additions.add,
   };
 }
+
+export { parsePromptArgs as default };

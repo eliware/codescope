@@ -1,4 +1,4 @@
-import { parseCommandArgs } from "../../../src/cli/args/command.mjs";
+import parseCommandArgs from "../../../src/cli/args/command.mjs";
 
 test("dispatches prompt and grouped command families", () => {
   expect(parseCommandArgs(["prompt", "summarize", "code"]).command).toBe("prompt");

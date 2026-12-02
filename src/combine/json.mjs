@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
-import { findFiles } from "../find/files.mjs";
-import { readBatches } from "./batches.mjs";
-import { isIncludedJson } from "./json/policy.mjs";
-import { isGeneratedArtifactPath } from "./content-path.mjs";
-import { createJsonSectionReader } from "./json/read-section.mjs";
-export async function combineJsonFiles(
+import findFiles from "../find/files.mjs";
+import readBatches from "./batches.mjs";
+import isIncludedJson from "./json/policy.mjs";
+import isGeneratedArtifactPath from "./content-path.mjs";
+import createJsonSectionReader from "./json/read-section.mjs";
+async function combineJsonFiles(
   root,
   {
     readDirectory,
@@ -32,3 +32,5 @@ export async function combineJsonFiles(
   });
   return sections.join("\n");
 }
+
+export { combineJsonFiles as default };

@@ -3,7 +3,7 @@ function normalizeScalar(value, prefix) {
   return scalar?.startsWith(prefix) ? scalar.slice(prefix.length) : scalar;
 }
 
-export function normalizeCommand(command, values, extras = {}) {
+function normalizeCommand(command, values, extras = {}) {
   return {
     ...command,
     ...extras,
@@ -16,3 +16,5 @@ export function normalizeCommand(command, values, extras = {}) {
     add: values.add,
   };
 }
+
+export { normalizeCommand as default };

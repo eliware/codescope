@@ -1,4 +1,4 @@
-export function readScalar(tokens, index) {
+function readScalar(tokens, index) {
   const token = tokens[index];
   if (token === "--effort" || token === "--model") {
     const value = tokens[index + 1];
@@ -9,3 +9,5 @@ export function readScalar(tokens, index) {
   if (token.startsWith("--model=")) return { kind: "model", normalized: token, nextIndex: index };
   return undefined;
 }
+
+export { readScalar as default };

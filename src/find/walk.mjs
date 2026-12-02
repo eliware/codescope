@@ -1,4 +1,4 @@
-export async function walkDirectories(
+async function walkDirectories(
   root,
   { readEntries, classify, shouldDescend, onFile, resolveChild, concurrency = 8 },
 ) {
@@ -33,3 +33,5 @@ export async function walkDirectories(
     })
     .forEach(({ name, directory }) => onFile(name, directory, root));
 }
+
+export { walkDirectories as default };

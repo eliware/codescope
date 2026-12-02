@@ -1,4 +1,4 @@
-import { createJsonSectionReader } from "../../../src/combine/json/read-section.mjs";
+import createJsonSectionReader from "../../../src/combine/json/read-section.mjs";
 
 test("reads and formats a selected JSON file with host path rules", async () => {
   const reader = createJsonSectionReader("C:\\repo", {

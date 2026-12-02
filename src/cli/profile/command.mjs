@@ -1,7 +1,7 @@
-import { getProfile } from "../../profiles/index.mjs";
-import { applyEffort } from "../prompt/options.mjs";
+import getProfile from "../../profiles/index.mjs";
+import applyEffort from "../prompt/options.mjs";
 
-export async function runProfileCommand(command, options) {
+async function runProfileCommand(command, options) {
   const target = command.slice("analyze-".length);
   const {
     mode = "review",
@@ -33,3 +33,5 @@ export async function runProfileCommand(command, options) {
   if (dryRun) return 0;
   return 0;
 }
+
+export { runProfileCommand as default };

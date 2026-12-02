@@ -1,4 +1,4 @@
-import { createRequest } from "../../../src/review/pipeline/create-request.mjs";
+import createRequest from "../../../src/review/pipeline/create-request.mjs";
 
 test("passes review options into request construction", () => {
   const prompt = {

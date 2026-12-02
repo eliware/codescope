@@ -1,4 +1,4 @@
-import { isSafeProfileName } from "../../../src/combine/test-specs/is-safe-profile-name.mjs";
+import isSafeProfileName from "../../../src/combine/test-specs/is-safe-profile-name.mjs";
 
 test("accepts lowercase single-segment profile names", () => {
   expect(isSafeProfileName("general")).toBe(true);

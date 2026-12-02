@@ -1,5 +1,5 @@
-import { describeOtherFiles } from "../../../src/combine/other/files.mjs";
-import { formatInventorySection } from "../../../src/combine/inventory/format/section.mjs";
+import describeOtherFiles from "../../../src/combine/other/files.mjs";
+import formatInventorySection from "../../../src/combine/inventory/format/section.mjs";
 import { jest } from "@jest/globals";
 
 const regular = async () => ({ isSymbolicLink: () => false, isFile: () => true });

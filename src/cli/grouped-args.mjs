@@ -1,8 +1,8 @@
 import { PROFILE_NAMES } from "../profiles/profile/selection.mjs";
-import { parseCommandOptions } from "./options/command-options.mjs";
-import { parseOptionValues } from "./options/parse-values.mjs";
+import parseCommandOptions from "./options/command-options.mjs";
+import parseOptionValues from "./options/parse-values.mjs";
 
-export function parseGroupedArgs(mode, tokens) {
+function parseGroupedArgs(mode, tokens) {
   const usage = "Usage: codescope `review`|`suggest` <profile> [options]";
   const values = parseOptionValues(tokens);
   const [profile, ...profileTokens] = values.remaining;
@@ -30,3 +30,5 @@ export function parseGroupedArgs(mode, tokens) {
     ...(values.dryRun ? { dryRun: true } : {}),
   };
 }
+
+export { parseGroupedArgs as default };

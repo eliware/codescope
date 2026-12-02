@@ -1,10 +1,10 @@
 import path from "node:path";
-import { assertWithinLimit } from "../assert-within-limit.mjs";
-import { formatSourceSection } from "../section/format.mjs";
-import { readSourceFile } from "../read/file.mjs";
-import { resolveJsonPath } from "./paths.mjs";
+import assertWithinLimit from "../assert-within-limit.mjs";
+import formatSourceSection from "../section/format.mjs";
+import readSourceFile from "../read/file.mjs";
+import resolveJsonPath from "./paths.mjs";
 
-export function createJsonSectionReader(
+function createJsonSectionReader(
   root,
   { readFileContents, inspectFile, validateSymlinks, maxChars, platform = process.platform },
 ) {
@@ -22,3 +22,5 @@ export function createJsonSectionReader(
     return formatSourceSection(relativePath, contents);
   };
 }
+
+export { createJsonSectionReader as default };

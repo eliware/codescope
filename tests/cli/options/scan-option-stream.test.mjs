@@ -1,5 +1,5 @@
-import { scanOptionStream } from "../../../src/cli/options/scan-option-stream.mjs";
-import { parseOptionValues } from "../../../src/cli/options/parse-values.mjs";
+import scanOptionStream from "../../../src/cli/options/scan-option-stream.mjs";
+import parseOptionValues from "../../../src/cli/options/parse-values.mjs";
 
 test("scans normal and leading option boundaries through one stream", () => {
   expect(

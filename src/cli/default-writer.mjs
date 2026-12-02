@@ -1,6 +1,6 @@
 const writers = new WeakMap();
 
-export function createDefaultWriter(stdout = process.stdout) {
+function createDefaultWriter(stdout = process.stdout) {
   const existing = writers.get(stdout);
   if (existing) return existing;
   const writer = createWriter(stdout);
@@ -68,3 +68,5 @@ function createWriter(stdout) {
       }
     });
 }
+
+export { createDefaultWriter as default };

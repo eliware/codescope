@@ -1,4 +1,4 @@
-import { validateSourceLimit } from "../../../../src/review/options/validate/source-limit.mjs";
+import validateSourceLimit from "../../../../src/review/options/validate/source-limit.mjs";
 
 test("accepts positive integer and unlimited source limits", () => {
   expect(() => validateSourceLimit(1)).not.toThrow();

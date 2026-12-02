@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export function resolveJsonPath(rootPath, relativePath, pathApi = path) {
+function resolveJsonPath(rootPath, relativePath, pathApi = path) {
   const portablePath = String(relativePath).replaceAll("\\", "/");
   if (
     path.posix.isAbsolute(portablePath) ||
@@ -13,3 +13,5 @@ export function resolveJsonPath(rootPath, relativePath, pathApi = path) {
     throw new Error(`JSON path escapes repository root: ${relativePath}`);
   return pathApi.resolve(rootPath, ...normalizedPath.split("/"));
 }
+
+export { resolveJsonPath as default };

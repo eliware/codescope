@@ -1,6 +1,6 @@
 import { calculateUsageCost } from "@eliware/openai";
 
-export function createDryRunOutput(inputTokens, { model, usage }) {
+function createDryRunOutput(inputTokens, { model, usage }) {
   const output = { model, estimated_input_tokens: inputTokens };
   if (usage) {
     output.usage = {
@@ -12,3 +12,5 @@ export function createDryRunOutput(inputTokens, { model, usage }) {
   }
   return output;
 }
+
+export { createDryRunOutput as default };

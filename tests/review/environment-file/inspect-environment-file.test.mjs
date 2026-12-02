@@ -1,4 +1,4 @@
-import { inspectEnvironmentFile } from "../../../src/review/environment-file/inspect-environment-file.mjs";
+import inspectEnvironmentFile from "../../../src/review/environment-file/inspect-environment-file.mjs";
 
 test("confirms a safe regular file exists at startup", async () => {
   await expect(

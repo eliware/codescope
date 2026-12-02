@@ -1,5 +1,5 @@
 import path from "node:path";
-import { validateConfigSource } from "../../../src/combine/config/validate-config-source.mjs";
+import validateConfigSource from "../../../src/combine/config/validate-config-source.mjs";
 
 const regular = { isSymbolicLink: () => false, isFile: () => true };
 

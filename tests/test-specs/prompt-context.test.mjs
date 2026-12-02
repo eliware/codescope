@@ -1,7 +1,5 @@
-import {
-  extractTestSpecPromptContext,
-  frameTestSpecPromptContext,
-} from "../../src/test-specs/prompt-context.mjs";
+import extractTestSpecPromptContext from "../../src/test-specs/extract-test-spec-prompt-context.mjs";
+import frameTestSpecPromptContext from "../../src/test-specs/prompt-context.mjs";
 
 test("frames and extracts developer convention instructions", () => {
   const instructions = "Applicable files: general.yaml.\nDo:\n- Keep it simple.";

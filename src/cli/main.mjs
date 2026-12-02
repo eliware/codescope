@@ -1,12 +1,12 @@
-import { runReview } from "../review/lifecycle.mjs";
+import runReview from "../review/lifecycle.mjs";
 import { EXIT_CODES } from "./errors/exit-codes.mjs";
-import { parseArgs } from "./args/parse-args.mjs";
-import { dispatchMeta } from "./dispatch-meta.mjs";
-import { runReviewCommand } from "./review-command.mjs";
-import { runWithCliErrors } from "./error-handler.mjs";
-import { createCliRuntimeDefaults } from "./runtime-defaults.mjs";
+import parseArgs from "./args/parse-args.mjs";
+import dispatchMeta from "./dispatch-meta.mjs";
+import runReviewCommand from "./review-command.mjs";
+import runWithCliErrors from "./error-handler.mjs";
+import createCliRuntimeDefaults from "./runtime-defaults.mjs";
 
-export async function main(args, options = {}) {
+async function main(args, options = {}) {
   const defaults = createCliRuntimeDefaults();
   const {
     output = defaults.output,
@@ -49,3 +49,5 @@ export async function main(args, options = {}) {
     });
   }, error);
 }
+
+export { main as default };

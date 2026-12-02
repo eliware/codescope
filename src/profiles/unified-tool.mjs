@@ -1,7 +1,7 @@
 import { REVIEW_CATEGORIES } from "./categories.mjs";
-import { readPrompt } from "./prompt-sources/read-content.mjs";
+import readPrompt from "./prompt-sources/read-content.mjs";
 
-export function createUnifiedTool(categories = REVIEW_CATEGORIES) {
+function createUnifiedTool(categories = REVIEW_CATEGORIES) {
   return {
     type: "function",
     name: "submit_unified_review",
@@ -63,3 +63,5 @@ export function createUnifiedTool(categories = REVIEW_CATEGORIES) {
     },
   };
 }
+
+export { createUnifiedTool as default };

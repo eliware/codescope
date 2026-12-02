@@ -1,4 +1,4 @@
-import { runDryRun } from "../../src/review/dry-run.mjs";
+import runDryRun from "../../src/review/dry-run.mjs";
 
 test("coordinates request counting and optional usage projection", async () => {
   await expect(

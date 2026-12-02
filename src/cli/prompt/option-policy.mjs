@@ -1,8 +1,10 @@
-import { isPromptScalarOption } from "../options/prompt-values.mjs";
+import isPromptScalarOption from "../options/prompt-values.mjs";
 
-export function isPromptOption(value) {
+function isPromptOption(value) {
   return (
     ["--dry-run", "--usage", "--debug-request", "--web-search"].includes(value) ||
     isPromptScalarOption(value)
   );
 }
+
+export { isPromptOption as default };

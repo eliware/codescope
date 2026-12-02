@@ -1,7 +1,7 @@
-import { validateEffort } from "../option-validation.mjs";
-import { validateModel } from "../../model-policy.mjs";
+import validateEffort from "../option-validation.mjs";
+import validateModel from "../../model-policy.mjs";
 
-export function isPromptScalarOption(value) {
+function isPromptScalarOption(value) {
   if (value.startsWith("--effort=")) {
     try {
       validateEffort(value.slice("--effort=".length));
@@ -20,3 +20,5 @@ export function isPromptScalarOption(value) {
   }
   return false;
 }
+
+export { isPromptScalarOption as default };

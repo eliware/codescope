@@ -1,7 +1,7 @@
-import { readAddition } from "./addition.mjs";
-import { readScalar } from "./scalar.mjs";
+import readAddition from "./addition.mjs";
+import readScalar from "./scalar.mjs";
 
-export function readOptionEntry(tokens, index) {
+function readOptionEntry(tokens, index) {
   const token = tokens[index];
   if (token === "-a" || token === "--add" || /^(--add|-a)=/u.test(token)) {
     const addition = readAddition(tokens, index);
@@ -15,3 +15,5 @@ export function readOptionEntry(tokens, index) {
   if (token === "--web-search") return { kind: "web-search", nextIndex: index };
   return undefined;
 }
+
+export { readOptionEntry as default };

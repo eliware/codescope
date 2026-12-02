@@ -1,4 +1,4 @@
-import { createReadCache } from "../../../src/combine/read/cache.mjs";
+import createReadCache from "../../../src/combine/read/cache.mjs";
 
 test("caches identical content reads", async () => {
   let reads = 0;

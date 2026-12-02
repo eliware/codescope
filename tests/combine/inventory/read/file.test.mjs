@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readInventoryFile } from "../../../../src/combine/inventory/read/file.mjs";
+import readInventoryFile from "../../../../src/combine/inventory/read/file.mjs";
 
 test("rejects symlink and non-file entries before reading", async () => {
   await expect(

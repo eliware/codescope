@@ -1,4 +1,4 @@
-import { combinePackageJson } from "../../src/combine/package-json.mjs";
+import combinePackageJson from "../../src/combine/package-json.mjs";
 
 test("combines package metadata with a numbered section", async () => {
   await expect(

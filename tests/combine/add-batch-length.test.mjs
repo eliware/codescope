@@ -1,4 +1,4 @@
-import { addBatchLength } from "../../src/combine/add-batch-length.mjs";
+import addBatchLength from "../../src/combine/add-batch-length.mjs";
 
 test("accounts for section separators and omitted empty batches", () => {
   expect(addBatchLength(0, 10, 2)).toBe(11);

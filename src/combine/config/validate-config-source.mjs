@@ -1,7 +1,7 @@
 import { lstat } from "node:fs/promises";
-import { resolveConfigPath } from "./paths.mjs";
+import resolveConfigPath from "./resolve-config-path.mjs";
 
-export async function validateConfigSource(
+async function validateConfigSource(
   root,
   relativePath,
   { inspectFile = lstat, platform = process.platform } = {},
@@ -14,3 +14,5 @@ export async function validateConfigSource(
     throw new Error(`configuration path is not a regular file: ${relativePath}`);
   return filePath;
 }
+
+export { validateConfigSource as default };

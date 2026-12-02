@@ -1,8 +1,6 @@
-import { preparePlainTextRequest } from "../../src/review/plain-text-request.mjs";
-import {
-  frameCustomPrompt,
-  frameRepositoryContent,
-} from "../../src/review/request/content-boundary.mjs";
+import preparePlainTextRequest from "../../src/review/plain-text-request.mjs";
+import frameCustomPrompt from "../../src/review/request/frame/custom-prompt.mjs";
+import frameRepositoryContent from "../../src/review/request/content-boundary.mjs";
 
 test("rejects a blank custom prompt", () => {
   expect(() => preparePlainTextRequest({}, "  ", "source")).toThrow(/non-empty/);

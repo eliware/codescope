@@ -1,6 +1,6 @@
-import { errorExitCode } from "./errors.mjs";
+import errorExitCode from "./errors.mjs";
 
-export async function runWithCliErrors(operation, error = console.error) {
+async function runWithCliErrors(operation, error = console.error) {
   try {
     return await operation();
   } catch (cause) {
@@ -16,3 +16,5 @@ export async function runWithCliErrors(operation, error = console.error) {
     return errorExitCode(cause);
   }
 }
+
+export { runWithCliErrors as default };

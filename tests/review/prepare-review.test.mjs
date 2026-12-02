@@ -1,4 +1,4 @@
-import { prepareReview } from "../../src/review/prepare-review.mjs";
+import prepareReview from "../../src/review/prepare-review.mjs";
 import { createEnvironmentReader } from "../../test-fixtures/environment-file-handle.mjs";
 
 const setup = {

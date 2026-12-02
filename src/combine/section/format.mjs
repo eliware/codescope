@@ -1,4 +1,4 @@
-export function formatSourceSection(relativePath, contents) {
+function formatSourceSection(relativePath, contents) {
   const trimmed = contents.replace(/(?:\r\n|\r|\n)$/u, "");
   const lines = trimmed === "" ? ["[empty file]"] : trimmed.split(/\r\n|\r|\n/u);
   const width = String(lines.length).length;
@@ -7,3 +7,5 @@ export function formatSourceSection(relativePath, contents) {
     .join("\n");
   return `===== ${relativePath} =====\n${numbered}\n`;
 }
+
+export { formatSourceSection as default };

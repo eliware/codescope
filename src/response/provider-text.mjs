@@ -1,6 +1,6 @@
-import { readOutputText } from "./read/output-text.mjs";
+import readOutputText from "./read/output-text.mjs";
 
-export function responseText(response, request) {
+function responseText(response, request) {
   try {
     return readOutputText(response, request);
   } catch (cause) {
@@ -13,3 +13,5 @@ export function responseText(response, request) {
     throw error;
   }
 }
+
+export { responseText as default };

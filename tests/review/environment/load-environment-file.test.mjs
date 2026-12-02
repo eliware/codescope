@@ -1,4 +1,4 @@
-import { loadEnvironmentFile } from "../../../src/review/environment/load-environment-file.mjs";
+import loadEnvironmentFile from "../../../src/review/environment/load-environment-file.mjs";
 import { createEnvironmentReader } from "../../../test-fixtures/environment-file-handle.mjs";
 
 test("loads and parses an environment file", async () => {

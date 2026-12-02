@@ -1,4 +1,4 @@
-import { parsePackageJson } from "../../../src/combine/test-specs/parse-package-json.mjs";
+import parsePackageJson from "../../../src/combine/test-specs/parse-package-json.mjs";
 
 test("parses package objects", () => {
   expect(parsePackageJson('{"name":"project"}')).toEqual({

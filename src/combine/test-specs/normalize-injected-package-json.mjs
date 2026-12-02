@@ -2,7 +2,7 @@ import { TextDecoder } from "node:util";
 
 export const MAX_PACKAGE_JSON_BYTES = 100_000;
 
-export function normalizeInjectedPackageJson(result) {
+function normalizeInjectedPackageJson(result) {
   const bounded = typeof result === "string" ? { data: result, truncated: false } : result;
   if (bounded === null || typeof bounded !== "object" || typeof bounded.truncated !== "boolean")
     return {
@@ -27,3 +27,5 @@ export function normalizeInjectedPackageJson(result) {
 function decodePackageJsonBytes(bytes) {
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes);
 }
+
+export { normalizeInjectedPackageJson as default };

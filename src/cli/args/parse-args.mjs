@@ -1,10 +1,10 @@
-import { parseOptionValues } from "../options/parse-values.mjs";
-import { parseCommandArgs } from "./command.mjs";
-import { mergeCommandOptions } from "./merge-options.mjs";
+import parseOptionValues from "../options/parse-values.mjs";
+import parseCommandArgs from "./command.mjs";
+import mergeCommandOptions from "./merge-options.mjs";
 
 const plainTextCommands = new Set(["analyze-conventions", "analyze-refactor"]);
 
-export function parseArgs(args) {
+function parseArgs(args) {
   const values = parseOptionValues(args, { leadingOnly: true });
   const command =
     values.consumed > 0
@@ -14,3 +14,5 @@ export function parseArgs(args) {
     throw new Error("Options --usage and --dry-run are not valid for plain-text commands");
   return command;
 }
+
+export { parseArgs as default };

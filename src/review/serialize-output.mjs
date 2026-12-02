@@ -1,4 +1,4 @@
-export function serializeOutput(output) {
+function serializeOutput(output) {
   try {
     const serialized = JSON.stringify(output, (_key, value) => {
       if (typeof value === "bigint") return { type: "bigint", value: value.toString() };
@@ -11,3 +11,5 @@ export function serializeOutput(output) {
     return JSON.stringify({ type: "unserializable" });
   }
 }
+
+export { serializeOutput as default };

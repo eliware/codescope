@@ -1,4 +1,4 @@
-import { classifyTimeoutMessage } from "../../../../src/cli/errors/classify/timeout.mjs";
+import classifyTimeoutMessage from "../../../../src/cli/errors/classify/timeout.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("classifies timeout messages", () => {

@@ -1,4 +1,4 @@
-import { classifyErrorCode } from "../../../../src/cli/errors/classify/code.mjs";
+import classifyErrorCode from "../../../../src/cli/errors/classify/code.mjs";
 import { EXIT_CODES } from "../../../../src/cli/errors/exit-codes.mjs";
 
 test("maps typed provider and response failures", () => {

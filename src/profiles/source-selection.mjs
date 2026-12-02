@@ -1,6 +1,6 @@
-import { combineSelectedFiles } from "../combine/selected.mjs";
+import combineSelectedFiles from "../combine/selected.mjs";
 
-export function createProfileCombiner(profileFiles, mode) {
+function createProfileCombiner(profileFiles, mode) {
   const [implementation, tests, docs] = profileFiles;
   const reviewSources = mode === "review";
   return (root, options) =>
@@ -11,3 +11,5 @@ export function createProfileCombiner(profileFiles, mode) {
       docs: reviewSources || docs,
     });
 }
+
+export { createProfileCombiner as default };

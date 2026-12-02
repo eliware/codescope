@@ -1,4 +1,4 @@
-import { mergeCommandOptions } from "../../../src/cli/args/merge-options.mjs";
+import mergeCommandOptions from "../../../src/cli/args/merge-options.mjs";
 
 const values = (overrides = {}) => ({
   effort: undefined,

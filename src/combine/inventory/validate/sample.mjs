@@ -1,6 +1,6 @@
 import { MAX_OTHER_FILE_BYTES } from "../../other/policy.mjs";
 
-export function validateInventorySample(result) {
+function validateInventorySample(result) {
   if (
     !result ||
     typeof result !== "object" ||
@@ -19,3 +19,5 @@ export function validateInventorySample(result) {
     throw new Error("Other-file reader marked an in-limit sample as truncated");
   return { bytes, truncated: result.truncated };
 }
+
+export { validateInventorySample as default };

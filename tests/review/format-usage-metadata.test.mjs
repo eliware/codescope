@@ -1,4 +1,4 @@
-import { formatUsageMetadata } from "../../src/review/format-usage-metadata.mjs";
+import formatUsageMetadata from "../../src/review/format-usage-metadata.mjs";
 
 test("formats provider usage and calculated cost", () => {
   expect(

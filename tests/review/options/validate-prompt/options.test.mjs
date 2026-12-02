@@ -1,4 +1,4 @@
-import { validatePromptOptions } from "../../../../src/review/options/validate-prompt/options.mjs";
+import validatePromptOptions from "../../../../src/review/options/validate-prompt/options.mjs";
 
 test("accepts nonblank prompt text and additions", () => {
   expect(() => validatePromptOptions({ plainText: "review", add: [" note "] })).not.toThrow();

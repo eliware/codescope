@@ -1,4 +1,4 @@
-import { readConfigEntry } from "../../../../src/combine/config/read-config/entry.mjs";
+import readConfigEntry from "../../../../src/combine/config/read-config/entry.mjs";
 
 test("coordinates injected configuration content and its evidence section", async () => {
   await expect(

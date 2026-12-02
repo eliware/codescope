@@ -1,4 +1,4 @@
-import { collectAllSections } from "../../../src/combine/all/sections.mjs";
+import collectAllSections from "../../../src/combine/all/sections.mjs";
 
 test("collects all ordered section inputs through injected collaborators", async () => {
   const result = await collectAllSections("repo", {

@@ -1,7 +1,5 @@
-import {
-  runReviewPhase,
-  writePhaseFailure,
-} from "../../../src/review/pipeline/write-phase-failure.mjs";
+import runReviewPhase from "../../../src/review/pipeline/run-review-phase.mjs";
+import writePhaseFailure from "../../../src/review/pipeline/write-phase-failure.mjs";
 
 test("maps a phase failure through the shared session failure path", async () => {
   await expect(

@@ -1,4 +1,4 @@
-import { createSuggestionPromptSources } from "../../../src/profiles/prompt-sources/suggestions.mjs";
+import createSuggestionPromptSources from "../../../src/profiles/prompt-sources/suggestions.mjs";
 
 test("registers only the suggestion-family profiles", () => {
   const sources = createSuggestionPromptSources((focus) => ({ focus }));

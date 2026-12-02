@@ -1,7 +1,7 @@
-import { collectReviewEvidence } from "../evidence.mjs";
-import { prepareReview } from "../prepare-review.mjs";
+import collectReviewEvidence from "../evidence.mjs";
+import prepareReview from "../prepare-review.mjs";
 
-export async function collectAndPrepare(cwd, options) {
+async function collectAndPrepare(cwd, options) {
   const { combined } = await collectReviewEvidence({
     cwd,
     combine: options.combine,
@@ -20,3 +20,5 @@ export async function collectAndPrepare(cwd, options) {
   });
   return { combined, client };
 }
+
+export { collectAndPrepare as default };

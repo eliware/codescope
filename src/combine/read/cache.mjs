@@ -1,4 +1,4 @@
-export function createReadCache(readFileContents) {
+function createReadCache(readFileContents) {
   if (!readFileContents) return undefined;
   const cache = new Map();
   return async (filePath, encoding) => {
@@ -14,3 +14,5 @@ export function createReadCache(readFileContents) {
     }
   };
 }
+
+export { createReadCache as default };

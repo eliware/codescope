@@ -1,4 +1,4 @@
-import { formatInventorySection } from "../../../../src/combine/inventory/format/section.mjs";
+import formatInventorySection from "../../../../src/combine/inventory/format/section.mjs";
 
 test("fits sorted inventory records to the remaining character budget", () => {
   const entries = ["a".repeat(50), "b".repeat(50)];

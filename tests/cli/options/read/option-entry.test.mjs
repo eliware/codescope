@@ -1,4 +1,4 @@
-import { readOptionEntry } from "../../../../src/cli/options/read/option-entry.mjs";
+import readOptionEntry from "../../../../src/cli/options/read/option-entry.mjs";
 
 test("recognizes additions and scalar options through their dedicated readers", () => {
   expect(readOptionEntry(["-a", "short"], 0)).toMatchObject({ kind: "addition", value: "short" });

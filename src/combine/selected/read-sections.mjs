@@ -1,6 +1,6 @@
-import { combineFiles } from "../files.mjs";
+import combineFiles from "../files.mjs";
 
-export async function readSelectedSections({
+async function readSelectedSections({
   root,
   selection,
   options,
@@ -24,3 +24,5 @@ export async function readSelectedSections({
   }
   return sections;
 }
+
+export { readSelectedSections as default };

@@ -1,4 +1,4 @@
-import { selectFiles } from "../../src/combine/select-files.mjs";
+import selectFiles from "../../src/combine/select-files.mjs";
 
 test("filters supplied files by extension and test mode", async () => {
   await expect(

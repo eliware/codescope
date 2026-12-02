@@ -1,4 +1,4 @@
-import { responseText } from "../../src/response/provider-text.mjs";
+import responseText from "../../src/response/provider-text.mjs";
 
 test("returns selected provider text unchanged", () => {
   const text = "{not parsed or reformatted}";

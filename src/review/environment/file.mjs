@@ -1,7 +1,7 @@
-import { inspectEnvironmentFile } from "../environment-file/inspect-environment-file.mjs";
-import { readEnvironmentFile } from "../environment-file/reader.mjs";
+import inspectEnvironmentFile from "../environment-file/inspect-environment-file.mjs";
+import readEnvironmentFile from "../environment-file/reader.mjs";
 
-export async function readReviewEnvironmentFile({
+async function readReviewEnvironmentFile({
   envFile,
   envFileExplicit,
   openEnvFile,
@@ -14,3 +14,5 @@ export async function readReviewEnvironmentFile({
   onFileRead?.();
   return envText;
 }
+
+export { readReviewEnvironmentFile as default };

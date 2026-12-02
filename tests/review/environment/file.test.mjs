@@ -1,5 +1,5 @@
-import { readReviewEnvironmentFile } from "../../../src/review/environment/file.mjs";
-import { defaultEnvFile } from "../../../src/review/env-file-path.mjs";
+import readReviewEnvironmentFile from "../../../src/review/environment/file.mjs";
+import defaultEnvFile from "../../../src/review/env-file-path.mjs";
 import { createEnvironmentReader } from "../../../test-fixtures/environment-file-handle.mjs";
 
 const openWith =

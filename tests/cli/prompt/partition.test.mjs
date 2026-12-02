@@ -1,4 +1,4 @@
-import { partitionPromptArgs } from "../../../src/cli/prompt/partition.mjs";
+import partitionPromptArgs from "../../../src/cli/prompt/partition.mjs";
 
 test("partitions recognized options from free-form prompt text", () => {
   expect(partitionPromptArgs(["summarize", "--not-an-option", "--effort=low"])).toEqual({

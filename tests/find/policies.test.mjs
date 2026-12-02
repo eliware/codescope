@@ -1,4 +1,4 @@
-import { isIgnoredDirectory } from "../../src/find/policies.mjs";
+import isIgnoredDirectory from "../../src/find/policies.mjs";
 
 test("only ignores generated coverage directories at the scan root", () => {
   expect(isIgnoredDirectory("NODE_MODULES")).toBe(true);

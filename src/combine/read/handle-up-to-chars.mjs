@@ -12,7 +12,7 @@ function overflowSample(text, maxChars) {
     : `${prefix}${OVERFLOW_MARKER}`;
 }
 
-export async function readHandleUpToChars(handle, maxChars) {
+async function readHandleUpToChars(handle, maxChars) {
   const decoder = new StringDecoder("utf8");
   const chunks = [];
   let totalChars = 0;
@@ -30,3 +30,5 @@ export async function readHandleUpToChars(handle, maxChars) {
     }
   }
 }
+
+export { readHandleUpToChars as default };

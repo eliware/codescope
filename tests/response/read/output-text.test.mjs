@@ -1,4 +1,4 @@
-import { readOutputText } from "../../../src/response/read/output-text.mjs";
+import readOutputText from "../../../src/response/read/output-text.mjs";
 
 test("returns selected function arguments unchanged", () => {
   const call = { type: "function_call", name: "review", arguments: "raw text" };

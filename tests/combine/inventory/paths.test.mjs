@@ -1,8 +1,6 @@
 import path from "node:path";
-import {
-  resolveInventoryPath,
-  selectInventoryFiles,
-} from "../../../src/combine/inventory/paths.mjs";
+import resolveInventoryPath from "../../../src/combine/inventory/paths.mjs";
+import selectInventoryFiles from "../../../src/combine/inventory/select-inventory-files.mjs";
 
 test("filters included content and normalizes Windows separators", () => {
   expect(

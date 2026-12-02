@@ -1,4 +1,4 @@
-import { runProviderSession } from "../../../../src/review/execution/run-provider/review.mjs";
+import runProviderSession from "../../../../src/review/execution/run-provider/review.mjs";
 import { webSearchTool } from "../../../../src/profiles/tool-decoration.mjs";
 
 test("preserves finding review reasoning and logs one request and response", async () => {

@@ -1,4 +1,4 @@
-import { normalizeConfigSampleSource } from "../../../src/combine/config/normalize-config-sample-source.mjs";
+import normalizeConfigSampleSource from "../../../src/combine/config/normalize-config-sample-source.mjs";
 
 test("normalizes bounded text and byte results", () => {
   expect(normalizeConfigSampleSource("plain text").bytes.toString()).toBe("plain text");

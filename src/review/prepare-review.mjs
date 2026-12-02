@@ -1,13 +1,7 @@
-import { initializeReviewClient } from "./client.mjs";
-import { resolveReviewSetup } from "./setup.mjs";
+import initializeReviewClient from "./client.mjs";
+import resolveReviewSetup from "./setup.mjs";
 
-export async function prepareReview({
-  envFile,
-  envFileExplicit,
-  openEnvFile,
-  inspectFile,
-  createClient,
-}) {
+async function prepareReview({ envFile, envFileExplicit, openEnvFile, inspectFile, createClient }) {
   const { token } = await resolveReviewSetup({
     envFile,
     envFileExplicit,
@@ -16,3 +10,5 @@ export async function prepareReview({
   });
   return { token, client: initializeReviewClient(createClient, token) };
 }
+
+export { prepareReview as default };

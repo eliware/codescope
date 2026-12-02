@@ -1,4 +1,4 @@
-import { selectTestSpecFiles } from "../../../src/combine/test-specs/selection.mjs";
+import selectTestSpecFiles from "../../../src/combine/test-specs/selection.mjs";
 
 test("selects package-applied semantic specs and reports missing profiles", () => {
   const applicability = {

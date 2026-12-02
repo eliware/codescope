@@ -1,4 +1,4 @@
-import { runWithCliErrors } from "../../src/cli/error-handler.mjs";
+import runWithCliErrors from "../../src/cli/error-handler.mjs";
 
 test("returns operation results without handling successful calls", async () => {
   await expect(

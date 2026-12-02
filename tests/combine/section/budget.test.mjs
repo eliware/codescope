@@ -1,4 +1,4 @@
-import { createSectionBudget } from "../../../src/combine/section/budget.mjs";
+import createSectionBudget from "../../../src/combine/section/budget.mjs";
 
 test("passes the remaining finite budget and accounts for separators", async () => {
   const budget = createSectionBudget(5, 20);

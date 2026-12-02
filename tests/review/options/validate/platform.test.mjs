@@ -1,4 +1,4 @@
-import { validateReviewPlatform } from "../../../../src/review/options/validate/platform.mjs";
+import validateReviewPlatform from "../../../../src/review/options/validate/platform.mjs";
 
 const valid = { cwd: "repo", environment: {} };
 

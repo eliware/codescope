@@ -1,14 +1,17 @@
 import { lstat, readdir } from "node:fs/promises";
 import path from "node:path";
-import { isIgnoredDirectory } from "./policies.mjs";
-import { matchesFile } from "./extensions.mjs";
-import { validateScanMode, validateScanRoot, validateScanRootMetadata } from "./root-policy.mjs";
-import { classifyEntry } from "./entry-types.mjs";
-import { readDirectoryEntries } from "./read-entries.mjs";
-import { walkDirectories } from "./walk.mjs";
-import { relativeResultPath, sortResultPaths } from "./result-paths.mjs";
+import isIgnoredDirectory from "./policies.mjs";
+import matchesFile from "./matches-file.mjs";
+import validateScanMode from "./validate-scan/mode.mjs";
+import validateScanRoot from "./root-policy.mjs";
+import validateScanRootMetadata from "./validate-scan/root-metadata.mjs";
+import classifyEntry from "./entry-types.mjs";
+import readDirectoryEntries from "./read-entries.mjs";
+import walkDirectories from "./walk.mjs";
+import relativeResultPath from "./result-paths.mjs";
+import sortResultPaths from "./sort-result-paths.mjs";
 
-export async function findFiles(
+async function findFiles(
   root,
   extension,
   {
@@ -48,3 +51,5 @@ export async function findFiles(
   });
   return sortResultPaths(results);
 }
+
+export { findFiles as default };

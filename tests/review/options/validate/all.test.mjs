@@ -1,4 +1,4 @@
-import { validateReviewOptions } from "../../../../src/review/options/validate/all.mjs";
+import validateReviewOptions from "../../../../src/review/options/validate/all.mjs";
 
 test("composes the review option validators for a valid configuration", () => {
   expect(() =>

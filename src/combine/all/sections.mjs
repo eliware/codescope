@@ -1,11 +1,11 @@
-import { findFiles } from "../../find/files.mjs";
-import { collectMetadataSections } from "../metadata-sections.mjs";
-import { collectSourceSections } from "../source-sections.mjs";
-import { collectInventorySection } from "../inventory-section.mjs";
-import { createAllReadOptions } from "./read-options.mjs";
-import { remainingCharBudget } from "../remaining-char-budget.mjs";
+import findFiles from "../../find/files.mjs";
+import collectMetadataSections from "../metadata-sections.mjs";
+import collectSourceSections from "../source-sections.mjs";
+import collectInventorySection from "../inventory-section.mjs";
+import createAllReadOptions from "./read-options.mjs";
+import remainingCharBudget from "../remaining-char-budget.mjs";
 
-export async function collectAllSections(root, options = {}) {
+async function collectAllSections(root, options = {}) {
   const inventory = await findFiles(root, "", options);
   const sharedOptions = createAllReadOptions(options);
   const metadata = await collectMetadataSections(root, sharedOptions, inventory);
@@ -28,3 +28,5 @@ export async function collectAllSections(root, options = {}) {
     other,
   };
 }
+
+export { collectAllSections as default };

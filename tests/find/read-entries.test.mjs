@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readDirectoryEntries } from "../../src/find/read-entries.mjs";
+import readDirectoryEntries from "../../src/find/read-entries.mjs";
 
 test("reads, validates, and sorts directory entries", async () => {
   const entries = await readDirectoryEntries(

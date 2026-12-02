@@ -1,4 +1,4 @@
-import { isPromptScalarOption } from "../../../src/cli/options/prompt-values.mjs";
+import isPromptScalarOption from "../../../src/cli/options/prompt-values.mjs";
 
 test("recognizes valid prompt scalar options", () => {
   expect(isPromptScalarOption("--effort=low")).toBe(true);

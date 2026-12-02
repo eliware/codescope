@@ -1,4 +1,4 @@
-import { loadEnv } from "../../../src/review/dotenv/parser.mjs";
+import loadEnv from "../../../src/review/dotenv/parser.mjs";
 
 test("loads only the provider token from dotenv assignments", () => {
   const environment = {};

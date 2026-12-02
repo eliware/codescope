@@ -1,4 +1,4 @@
-import { loadReviewEnvironment } from "../../src/review/environment.mjs";
+import loadReviewEnvironment from "../../src/review/environment.mjs";
 import { createEnvironmentReader } from "../../test-fixtures/environment-file-handle.mjs";
 import { jest } from "@jest/globals";
 

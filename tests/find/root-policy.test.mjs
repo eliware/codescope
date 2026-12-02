@@ -1,8 +1,6 @@
-import {
-  validateScanMode,
-  validateScanRoot,
-  validateScanRootMetadata,
-} from "../../src/find/root-policy.mjs";
+import validateScanMode from "../../src/find/validate-scan/mode.mjs";
+import validateScanRoot from "../../src/find/root-policy.mjs";
+import validateScanRootMetadata from "../../src/find/validate-scan/root-metadata.mjs";
 
 test("accepts native roots and rejects foreign Windows roots", () => {
   expect(() => validateScanRoot("repo", "linux")).not.toThrow();

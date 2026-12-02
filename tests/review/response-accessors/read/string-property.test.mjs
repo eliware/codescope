@@ -1,4 +1,4 @@
-import { readStringProperty } from "../../../../src/review/response-accessors/read/string-property.mjs";
+import readStringProperty from "../../../../src/review/response-accessors/read/string-property.mjs";
 
 test("reads optional strings once and ignores non-string values", () => {
   let reads = 0;

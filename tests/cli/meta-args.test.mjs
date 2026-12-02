@@ -1,4 +1,4 @@
-import { parseMetaCommand } from "../../src/cli/meta-args.mjs";
+import parseMetaCommand from "../../src/cli/meta-args.mjs";
 
 test("parses help and version metadata commands", () => {
   expect(parseMetaCommand("--help", [])).toEqual({ command: "help", option: undefined });

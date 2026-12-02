@@ -1,4 +1,4 @@
-import { createProfileCombiner } from "../../src/profiles/source-selection.mjs";
+import createProfileCombiner from "../../src/profiles/source-selection.mjs";
 
 test("creates review and suggestion source selectors", async () => {
   const options = {

@@ -1,5 +1,5 @@
 import path from "node:path";
-import { readInventoryEntry } from "../../../../src/combine/inventory/read/entry.mjs";
+import readInventoryEntry from "../../../../src/combine/inventory/read/entry.mjs";
 
 test("coordinates inventory path resolution, reading, validation, and formatting", async () => {
   let inspectedPath;

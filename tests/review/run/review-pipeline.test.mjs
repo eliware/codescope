@@ -1,4 +1,4 @@
-import { runReviewPipeline } from "../../../src/review/run/review-pipeline.mjs";
+import runReviewPipeline from "../../../src/review/run/review-pipeline.mjs";
 import { createEnvironmentReader } from "../../../test-fixtures/environment-file-handle.mjs";
 
 const base = {

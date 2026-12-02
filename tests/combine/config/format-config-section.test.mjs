@@ -1,4 +1,4 @@
-import { formatConfigSection } from "../../../src/combine/config/format-config-section.mjs";
+import formatConfigSection from "../../../src/combine/config/format-config-section.mjs";
 
 test("numbers lines in a configuration section", () => {
   expect(

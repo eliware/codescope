@@ -1,5 +1,6 @@
 import path from "node:path";
-import { relativeResultPath, sortResultPaths } from "../../src/find/result-paths.mjs";
+import relativeResultPath from "../../src/find/result-paths.mjs";
+import sortResultPaths from "../../src/find/sort-result-paths.mjs";
 
 test("formats a portable relative result path", () => {
   expect(relativeResultPath(path.win32, "C:\\repo", "C:\\repo\\src", "file.mjs")).toBe(

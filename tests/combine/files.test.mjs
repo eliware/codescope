@@ -1,4 +1,4 @@
-import { combineFiles } from "../../src/combine/files.mjs";
+import combineFiles from "../../src/combine/files.mjs";
 
 const oneFile = (name = "a.mjs") => ({
   readDirectory: async () => [{ name, isFile: () => true }],

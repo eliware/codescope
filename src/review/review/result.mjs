@@ -1,7 +1,9 @@
-export function createSessionResult(kind, output, providerResponse) {
+function createSessionResult(kind, output, providerResponse) {
   return {
     kind,
     output,
     ...(providerResponse === undefined ? {} : { providerResponse }),
   };
 }
+
+export { createSessionResult as default };

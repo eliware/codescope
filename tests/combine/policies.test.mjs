@@ -1,4 +1,4 @@
-import { validateCombineOptions } from "../../src/combine/policies.mjs";
+import validateCombineOptions from "../../src/combine/policies.mjs";
 
 const valid = { concurrency: 2, maxChars: 100, platform: "win32" };
 

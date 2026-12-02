@@ -1,8 +1,8 @@
-import { findFiles } from "../find/files.mjs";
-import { matchesFile } from "../find/extensions.mjs";
-import { isGeneratedArtifactPath } from "./content-path.mjs";
+import findFiles from "../find/files.mjs";
+import matchesFile from "../find/matches-file.mjs";
+import isGeneratedArtifactPath from "./content-path.mjs";
 
-export async function selectFiles(
+async function selectFiles(
   root,
   extension,
   { files, readDirectory, noTests = false, testsOnly = false, platform = process.platform },
@@ -17,3 +17,5 @@ export async function selectFiles(
         (relativePath) => !isGeneratedArtifactPath(relativePath),
       );
 }
+
+export { selectFiles as default };

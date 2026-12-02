@@ -1,4 +1,4 @@
-import { combineConfigFiles } from "../../src/combine/configs.mjs";
+import combineConfigFiles from "../../src/combine/configs.mjs";
 
 const regular = async () => ({ isSymbolicLink: () => false, isFile: () => true });
 

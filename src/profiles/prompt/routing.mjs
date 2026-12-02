@@ -1,14 +1,10 @@
 import { PROFILE_DEFINITIONS } from "../profile/definitions.mjs";
-import { getSuggestionCategories } from "../profile/selection.mjs";
-import {
-  combinedAllPrompt,
-  createAnalysisPrompt,
-  getPromptSource,
-  releasePrompt,
-} from "./sources.mjs";
-import { createGenericSuggestionPrompt } from "../generic-suggestion-prompt.mjs";
+import getSuggestionCategories from "../profile/get-suggestion-categories.mjs";
+import { combinedAllPrompt, createAnalysisPrompt, releasePrompt } from "./sources.mjs";
+import getPromptSource from "./get-prompt-source.mjs";
+import createGenericSuggestionPrompt from "../generic-suggestion-prompt.mjs";
 
-export function getPromptRouting(profile, mode) {
+function getPromptRouting(profile, mode) {
   if (!Object.hasOwn(PROFILE_DEFINITIONS, profile))
     throw new Error(`Unknown analysis profile: ${profile}`);
   const categories = getSuggestionCategories(profile);
@@ -27,3 +23,5 @@ export function getPromptRouting(profile, mode) {
               ));
   return { promptSource, suggestionCategories: categories };
 }
+
+export { getPromptRouting as default };

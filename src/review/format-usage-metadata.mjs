@@ -1,6 +1,6 @@
 import { calculateUsageCostBreakdown } from "@eliware/openai";
 
-export function formatUsageMetadata(response, model, label = "Request") {
+function formatUsageMetadata(response, model, label = "Request") {
   try {
     const usage = response?.usage;
     if (!usage || typeof usage !== "object") return `${label} usage metadata: unavailable`;
@@ -10,3 +10,5 @@ export function formatUsageMetadata(response, model, label = "Request") {
     return `${label} usage metadata: unavailable`;
   }
 }
+
+export { formatUsageMetadata as default };

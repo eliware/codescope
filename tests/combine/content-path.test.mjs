@@ -1,4 +1,4 @@
-import { isGeneratedArtifactPath } from "../../src/combine/content-path.mjs";
+import isGeneratedArtifactPath from "../../src/combine/content-path.mjs";
 
 test.each([
   "dist/bundle.js",

@@ -1,4 +1,4 @@
-export function readReasoningSummary(response) {
+function readReasoningSummary(response) {
   if (!Array.isArray(response?.output)) return undefined;
   const parts = [];
   for (const item of response.output) {
@@ -11,3 +11,5 @@ export function readReasoningSummary(response) {
   }
   return parts.length ? parts.join("\n") : undefined;
 }
+
+export { readReasoningSummary as default };

@@ -1,5 +1,5 @@
-version: "15.0"
-description: Normative v15 rules for the CodeScope CLI, profiles, and supplied support.
+version: "16.0"
+description: Normative v16 rules for the CodeScope CLI, profiles, and supplied support.
 directives:
   - id: E-1210.0
     dos:

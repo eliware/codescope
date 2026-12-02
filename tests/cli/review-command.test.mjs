@@ -1,4 +1,4 @@
-import { runReviewCommand } from "../../src/cli/review-command.mjs";
+import runReviewCommand from "../../src/cli/review-command.mjs";
 
 test("routes prompt commands to the custom-prompt handler with public arguments", async () => {
   let received;

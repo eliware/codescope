@@ -1,4 +1,4 @@
-export function remainingCharBudget(sections, maxChars = Number.POSITIVE_INFINITY) {
+function remainingCharBudget(sections, maxChars = Number.POSITIVE_INFINITY) {
   if (!Number.isFinite(maxChars)) return maxChars;
   const included = sections.filter(Boolean);
   const used = included.reduce(
@@ -7,3 +7,5 @@ export function remainingCharBudget(sections, maxChars = Number.POSITIVE_INFINIT
   );
   return Math.max(0, maxChars - used);
 }
+
+export { remainingCharBudget as default };

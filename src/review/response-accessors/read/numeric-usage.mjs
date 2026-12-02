@@ -1,6 +1,6 @@
 const PRICING_DETAIL_FIELDS = new Set(["cached_tokens", "cache_write_tokens"]);
 
-export function readNumericUsage(value) {
+function readNumericUsage(value) {
   try {
     const usage = value?.usage;
     if (!usage || typeof usage !== "object") return undefined;
@@ -24,3 +24,5 @@ export function readNumericUsage(value) {
     return undefined;
   }
 }
+
+export { readNumericUsage as default };

@@ -1,11 +1,11 @@
-import { combinePackageJson } from "./package-json.mjs";
-import { combineJsonFiles } from "./json.mjs";
-import { combineTestSpecs } from "./test-specs.mjs";
-import { combineConfigFiles } from "./configs.mjs";
-import { combineYamlFiles } from "./yaml.mjs";
-import { createSectionBudget } from "./section/budget.mjs";
+import combinePackageJson from "./package-json.mjs";
+import combineJsonFiles from "./json.mjs";
+import combineTestSpecs from "./test-specs.mjs";
+import combineConfigFiles from "./configs.mjs";
+import combineYamlFiles from "./yaml.mjs";
+import createSectionBudget from "./section/budget.mjs";
 
-export async function collectMetadataSections(root, options, inventory) {
+async function collectMetadataSections(root, options, inventory) {
   const sections = {};
   const budget = createSectionBudget(0, options.maxChars ?? Number.POSITIVE_INFINITY);
   const collect = async (name, load) => {
@@ -22,3 +22,5 @@ export async function collectMetadataSections(root, options, inventory) {
   );
   return sections;
 }
+
+export { collectMetadataSections as default };

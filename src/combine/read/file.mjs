@@ -1,8 +1,8 @@
 import { lstat, open, readFile } from "node:fs/promises";
-import { readFileFromHandle } from "../read-file/from-handle.mjs";
-import { readHandleUpToChars } from "./handle-up-to-chars.mjs";
+import readFileFromHandle from "../read-file/from-handle.mjs";
+import readHandleUpToChars from "./handle-up-to-chars.mjs";
 
-export async function readSourceFile(
+async function readSourceFile(
   relativePath,
   rootPath,
   {
@@ -47,3 +47,5 @@ async function readInspectedSourceFile(rootPath, openFile, maxChars, failOnTrunc
     throw new Error(`source file exceeds the ${maxChars}-character read limit`);
   return contents;
 }
+
+export { readSourceFile as default };

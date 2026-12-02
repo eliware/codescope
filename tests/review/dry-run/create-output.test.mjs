@@ -1,4 +1,4 @@
-import { createDryRunOutput } from "../../../src/review/dry-run/create-output.mjs";
+import createDryRunOutput from "../../../src/review/dry-run/create-output.mjs";
 
 test("projects the token count without a usage breakdown", () => {
   expect(createDryRunOutput(42, { model: "gpt-6-luna", usage: false })).toEqual({

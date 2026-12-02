@@ -1,4 +1,4 @@
-export function validateEntryNames(entries, relativeDirectory) {
+function validateEntryNames(entries, relativeDirectory) {
   for (const entry of entries) {
     if (
       typeof entry.name !== "string" ||
@@ -11,3 +11,5 @@ export function validateEntryNames(entries, relativeDirectory) {
       throw new Error(`Invalid directory entry name in ${relativeDirectory || "."}`);
   }
 }
+
+export { validateEntryNames as default };

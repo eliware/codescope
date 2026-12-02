@@ -1,6 +1,6 @@
 import { ResponsesError, eventErrorDetails } from "@eliware/openai";
 
-export function attachProviderFailureDetails(failure, { cause }) {
+function attachProviderFailureDetails(failure, { cause }) {
   const responseError = cause instanceof ResponsesError ? cause : undefined;
   const eventDetails = eventErrorDetails(responseError?.event ?? cause?.event);
   for (const field of ["code", "type", "status", "parameter", "requestId"]) {
@@ -9,3 +9,5 @@ export function attachProviderFailureDetails(failure, { cause }) {
   }
   return failure;
 }
+
+export { attachProviderFailureDetails as default };

@@ -1,6 +1,6 @@
-import { validateModel } from "../../../model-policy.mjs";
+import validateModel from "../../../model-policy.mjs";
 
-export function validateModelOption(model) {
+function validateModelOption(model) {
   if (model === undefined) return;
   if (typeof model !== "string" || !model.trim())
     throw new Error("Model must be a supported model string");
@@ -10,3 +10,5 @@ export function validateModelOption(model) {
     throw new Error("Model must be a supported model string");
   }
 }
+
+export { validateModelOption as default };

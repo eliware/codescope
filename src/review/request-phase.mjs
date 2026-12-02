@@ -1,7 +1,7 @@
-import { prepareRequest } from "./request.mjs";
-import { preparePlainTextRequest } from "./plain-text-request.mjs";
+import prepareRequest from "./request.mjs";
+import preparePlainTextRequest from "./plain-text-request.mjs";
 
-export function prepareReviewRequest(
+function prepareReviewRequest(
   prompt,
   combined,
   model,
@@ -23,3 +23,5 @@ export function prepareReviewRequest(
   content.text += `\n\n${additions.join("\n")}`;
   return next;
 }
+
+export { prepareReviewRequest as default };
