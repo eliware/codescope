@@ -111,6 +111,7 @@ codescope prompt <text> [options]
 
 Use `codescope --help` to print the setup guide.
 Use `codescope --version` to print the package version.
+Do not use `--usage` or `--dry-run` with help or version commands.
 
 Use `--add <text>` to append request instructions.
 Use `--model <name>` to select a supported model.

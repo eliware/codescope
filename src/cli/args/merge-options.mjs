@@ -1,4 +1,8 @@
 function mergeCommandOptions(parsed, values) {
+  if (parsed.command === "help" || parsed.command === "version") {
+    if (values.usage) throw new Error("--usage is not supported for help or version commands");
+    if (values.dryRun) throw new Error("--dry-run is not supported for help or version commands");
+  }
   if (values.effort !== undefined && parsed.effort !== undefined)
     throw new Error("Only one `--effort` option is allowed");
   if (values.model !== undefined && parsed.model !== undefined)

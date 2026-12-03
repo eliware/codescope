@@ -89,6 +89,15 @@ test("keeps provider request flags from changing help output", () => {
   expect(parseArgs(["--debug-request", "help"])).toMatchObject({ command: "help" });
 });
 
+test.each([
+  ["--usage", "help", "--usage is not supported for help or version commands"],
+  ["--dry-run", "help", "--dry-run is not supported for help or version commands"],
+  ["--usage", "version", "--usage is not supported for help or version commands"],
+  ["--dry-run", "version", "--dry-run is not supported for help or version commands"],
+])("rejects leading %s before %s", (option, command, message) => {
+  expect(() => parseArgs([option, command])).toThrow(message);
+});
+
 test("preserves addition order around a custom prompt command", () => {
   expect(parseArgs(["--add", "before", "prompt", "Explain risks", "--add", "after"])).toMatchObject(
     { command: "prompt", add: ["before", "after"] },

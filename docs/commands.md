@@ -16,6 +16,7 @@ codescope review all --version
 
 Profile help prints the setup guide.
 Profile version prints the package version.
+Do not use `--usage` or `--dry-run` with help or version commands.
 
 ## Inspection profiles
 
