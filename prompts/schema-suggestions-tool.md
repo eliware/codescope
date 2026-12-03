@@ -1,1 +1,1 @@
-Call this tool to return useful, useful improvement suggestions.
+Call this tool to return useful improvement suggestions.

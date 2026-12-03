@@ -42,7 +42,7 @@ Do not report missing CI results when release docs describe Ubuntu or Windows CI
 
 Report a mismatch only when the supplied workflow contradicts the docs.
 
-Do not guess the result of npm pack, npm audit, Git, deployment, rollback, registry, or a other check that is not supplied.
+Do not guess the result of npm pack, npm audit, Git, deployment, rollback, registry, or a different check that is not supplied.
 
 A missing or excluded file does not prove failure.
 

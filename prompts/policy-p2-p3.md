@@ -14,7 +14,7 @@ Examples:
 
 - Duplicate or unnecessarily complex logic.
 
-- Small edge cases outside the required required path.
+- Small edge cases outside the required path.
 
 - Cleanup or maintainability work.
 
@@ -48,4 +48,4 @@ Use P3 for low-risk improvements:
 
 - Developer-experience suggestions with no current functional effect.
 
-P3 issues must do not stop a release.
+P3 issues do not stop a release.
