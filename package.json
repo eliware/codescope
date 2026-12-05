@@ -1,6 +1,6 @@
 {
   "name": "@eliware/codescope",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "type": "module",
   "description": "A structured OpenAI CLI for focused codebase reviews, suggestions, and token estimates.",
   "keywords": [
@@ -46,11 +46,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^16.0.0",
-    "openai": "^7.68.0"
+    "@eliware/common": "^17.0.0",
+    "openai": "^7.71.0"
   },
   "devDependencies": {
-    "@eliware/test": "^16.0.0"
+    "@eliware/test": "^17.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -99,7 +99,7 @@
     "url": "https://github.com/eliware/codescope/issues"
   },
   "eliware": {
-    "id": "E-1210",
+    "id": "E-2020",
     "apply": [
       "general",
       "application",

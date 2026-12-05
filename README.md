@@ -15,7 +15,6 @@ A structured OpenAI CLI for focused codebase reviews, suggestions, and token est
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Support](#support)
@@ -63,6 +62,7 @@ codescope suggest architecture
 
 Read [release notes](RELEASE_NOTES.md) for version changes.
 Read the [command guide](docs/commands.md) for commands and options.
+Read [Operations and data](docs/operations.md) for context selection, request behavior, output, and usage.
 
 ## Development
 
@@ -86,10 +86,6 @@ Read [Operations and data](docs/operations.md) for request and data details.
 
 Set `OPENAI_API_TOKEN` in the process environment or in `~/.codescope`.
 Read the [configuration guide](docs/configuration.md) for token rules and command values.
-
-## Operations
-
-Read [Operations and data](docs/operations.md) for context selection, request behavior, output, and usage.
 
 ## Commands
 

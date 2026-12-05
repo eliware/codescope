@@ -1,5 +1,14 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-05
+
+### Changed
+
+- Set the CodeScope package and directive versions to 17.0.0 and 17.0.
+- Update @eliware/common and @eliware/test to 17.0.0.
+- Update the OpenAI SDK to 7.71.0.
+- Refresh the lockfile with compatible package versions.
+
 ## 16.0.0 — 2026-12-02
 
 ### Changed

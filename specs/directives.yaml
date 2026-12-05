@@ -1,7 +1,7 @@
-version: "16.0"
-description: Normative v16 rules for the CodeScope CLI, profiles, and supplied support.
+version: "17.0"
+description: Normative v17 rules for the CodeScope CLI, profiles, and supplied support.
 directives:
-  - id: E-1210.0
+  - id: E-2020.0
     dos:
       - Provide a structured, read-only CLI for focused reviews, suggestions, and token estimates.
       - State CLI behavior, inspection profiles, and support rules in these directives.
@@ -9,7 +9,7 @@ directives:
       - Do not define or enforce Eliware Test repository requirements.
       - Do not define Operations, publication, deployment, or Test8 harness behavior.
     children:
-      - id: E-1210.0.0
+      - id: E-2020.0.0
         dos:
           - Use the current working directory as the inspection root.
           - Keep the reviewed repository read-only. Write only CodeScope's completed output.
@@ -20,7 +20,7 @@ directives:
           - >-
             Do not change repositories, apply fixes, commit, push, release, publish, deploy, or
             run repository commands.
-      - id: E-1210.0.1
+      - id: E-2020.0.1
         dos:
           - >-
             Support `codescope`, `codescope --help`, `codescope all`, `codescope inspection
@@ -79,7 +79,7 @@ directives:
           - Do not apply additions to bare CLI, help, or version output.
           - Do not mark valid prompt words as misplaced options.
           - After `--`, reject unsupported trailing tokens with the delimiter grammar error.
-      - id: E-1210.0.2
+      - id: E-2020.0.2
         dos:
           - Use a nonblank process `OPENAI_API_TOKEN` when available.
           - If the process value is missing or blank, use a nonblank value from `~/.codescope`.
@@ -99,7 +99,7 @@ directives:
             Do not put credentials, tokens, environment files, or runtime state in reviewed
             repositories.
           - Do not claim redaction removes every secret.
-      - id: E-1210.0.3
+      - id: E-2020.0.3
         dos:
           - Exclude `RELEASE_NOTES.md` from supplied Markdown. Match uppercase or lowercase letters.
           - Keep the excluded release-notes file in the unsupplied-file inventory.
@@ -176,7 +176,7 @@ directives:
           - >-
             Do not use excluded files, missing files, link targets, or unsupplied systems as
             supplied material.
-      - id: E-1210.0.4
+      - id: E-2020.0.4
         dos:
           - Do not run tests in the reviewed repository.
           - Do not send test output as provider context.
@@ -191,7 +191,7 @@ directives:
         donts:
           - Do not claim CodeScope is a sanitized-environment mode or a complete secret scanner.
           - Do not claim CodeScope makes secret-bearing source or test output safe.
-      - id: E-1210.0.5
+      - id: E-2020.0.5
         dos:
           - Keep inspection profiles focused on actionable issues in their declared areas.
           - >-
@@ -240,7 +240,7 @@ directives:
           - >-
             Do not repeat known issues unless code contradicts the stated limit or support
             shows outside effect.
-      - id: E-1210.0.6
+      - id: E-2020.0.6
         dos:
           - Print reasoning summary text before the correct provider response when available.
           - If not, write the correct provider response unchanged.
@@ -274,7 +274,7 @@ directives:
             for documented output and debug fields.
           - Do not expose or promise a stable CodeScope response schema.
           - Do not parse model JSON or derive process status from provider content.
-      - id: E-1210.0.7
+      - id: E-2020.0.7
         dos:
           - >-
             Keep CI, deployment, registry, Git, rollback, package, and other external command

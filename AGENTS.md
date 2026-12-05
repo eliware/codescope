@@ -35,6 +35,7 @@ Keep credentials, secrets, and private data out of Git.
 ## Changes
 
 Keep changes in this repository.
+Document installation, entrypoints, package files, version rules, and publication limits in README.md.
 
 ## Application
 
@@ -42,13 +43,10 @@ Run focused tests first during development.
 Run one test file with `npm test -- tests/path/to/example.test.mjs`.
 Run multiple test files with `npm test -- tests/path/to/first.test.mjs tests/path/to/second.test.mjs`.
 Prevent repeated full-suite runs during development.
-Run the full `npm test` suite for final validation before a commit, milestone, or release.
+Run the full `npm test` suite for final validation before a commit.
 
 ## CLI
 
 Document command purpose, syntax, options, arguments, defaults, and exit codes in `README.md`.
 
-## npm publication
-
 Include `specs/` in the npm package.
-Document installation, entrypoints, package files, version rules, and publication limits in `README.md`.
