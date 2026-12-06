@@ -46,6 +46,15 @@ Other profiles can use a smaller set of files.
 Run `refactor` for advice about module responsibilities and test structure.
 Run `conventions` to list differences from applicable Eliware Test conventions.
 
+Refactor suggestions keep each source module paired with one matching test module.
+They keep source moves matched with test moves.
+Related modules with a shared filename prefix belong in a folder.
+
+Pair `src/module/part1.mjs` with `tests/module/part1.test.mjs`.
+Pair `src/module/part2.mjs` with `tests/module/part2.test.mjs`.
+Do not suggest flat `src/module-part1.mjs` or `tests/module-part1.test.mjs` paths.
+Do not suggest flat `src/module-part2.mjs` or `tests/module-part2.test.mjs` paths.
+
 ```text
 codescope refactor
 codescope conventions
