@@ -1,15 +1,18 @@
 # Release Notes
 
-## 17.0.0 — 2026-12-05
+## 17.0.0 — 2026-12-06
 
 ### Changed
 
 - Set the CodeScope package and directive versions to 17.0.0 and 17.0.
 - Update @eliware/common and @eliware/test to 17.0.0.
-- Update the OpenAI SDK to 7.71.0.
-- Refresh the lockfile with compatible package versions.
-- Align refactor suggestions with matching source and test paths and nested module names.
-- Rename the context guide and remove obsolete release-approval and version guidance.
+- Update the OpenAI SDK to 7.71.0 and refresh the lockfile.
+- Align inspection directives with the CodeScope package identity and supplied convention files.
+- Use convention details only from files provided to CodeScope and clarify its read-only behavior.
+- Pair each refactor source suggestion with its matching test path.
+- Group related modules in nested folders when their names share a prefix.
+- Rename the context guide and update its links.
+- Remove obsolete release approval, version, and operations guidance.
 
 ## 16.0.0 — 2026-12-02
 
