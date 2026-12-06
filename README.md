@@ -45,9 +45,6 @@ The command entrypoint is `bin/codescope.mjs`.
 The package export is `src/cli/main.mjs`.
 The package files include `src/`, `docs/`, `README.md`, `AGENTS.md`, `LICENSE`, `RELEASE_NOTES.md`, `bin/`, `specs/`, and `prompts/`.
 
-Use numeric `MAJOR.MINOR.PATCH` versions that match the applied convention version.
-Follow Eliware Operations for release approval. Passing validation does not authorize publication.
-
 Read the [setup guide](docs/quick-start.md) to install and run CodeScope.
 
 ## Usage
@@ -62,7 +59,7 @@ codescope suggest architecture
 
 Read [release notes](RELEASE_NOTES.md) for version changes.
 Read the [command guide](docs/commands.md) for commands and options.
-Read [Operations and data](docs/operations.md) for context selection, request behavior, output, and usage.
+Read [Context and data](docs/context-and-data.md) for context selection, request behavior, output, and usage.
 
 ## Development
 
@@ -80,7 +77,7 @@ Read the [troubleshooting guide](docs/troubleshooting.md) for help with common e
 
 CodeScope sends selected repository content to OpenAI.
 Remove secrets and private data from that content before you run CodeScope.
-Read [Operations and data](docs/operations.md) for request and data details.
+Read [Context and data](docs/context-and-data.md) for request and data details.
 
 ## Configuration
 

@@ -1,12 +1,12 @@
-## Eliware Test inspection rules
+## Convention files
 
 Use only the Eliware Test convention files named before their contents.
 
 For `@eliware/test`, use the specifications in the repository content.
 
-If no shared rules are supplied, set convention status to unknown.
+If no convention files are supplied, set convention status to unknown.
 
-Eliware Test is the authority for shared repository rules.
+Base convention findings only on supplied files.
 
 Examples describe a rule.
 

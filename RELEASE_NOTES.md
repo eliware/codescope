@@ -8,6 +8,8 @@
 - Update @eliware/common and @eliware/test to 17.0.0.
 - Update the OpenAI SDK to 7.71.0.
 - Refresh the lockfile with compatible package versions.
+- Align refactor suggestions with matching source and test paths and nested module names.
+- Rename the context guide and remove obsolete release-approval and version guidance.
 
 ## 16.0.0 — 2026-12-02
 

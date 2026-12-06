@@ -1,4 +1,4 @@
-# Operations and data
+# Context and data
 
 ## Repository context
 

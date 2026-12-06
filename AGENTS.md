@@ -2,7 +2,7 @@
 
 ## Project
 
-Eliware owns `@eliware/codescope`, a CLI for code reviews and token estimates.
+The `@eliware/codescope` package is a CLI for code reviews and token estimates.
 
 ## Scope and boundaries
 
@@ -35,7 +35,7 @@ Keep credentials, secrets, and private data out of Git.
 ## Changes
 
 Keep changes in this repository.
-Document installation, entrypoints, package files, version rules, and publication limits in README.md.
+Document installation, entrypoints, and package files in README.md.
 
 ## Application
 

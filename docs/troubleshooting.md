@@ -24,7 +24,7 @@ Read the [command guide](commands.md#options) for defaults and option syntax.
 
 CodeScope limits assembled repository context to 3,000,000 characters.
 Use a focused profile to send less repository content.
-Read [Operations and data](operations.md#repository-context) for file selection and limits.
+Read [Context and data](context-and-data.md#repository-context) for file selection and limits.
 
 ## Provider or response error
 

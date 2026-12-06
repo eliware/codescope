@@ -57,6 +57,18 @@ test("runs refactor through the plain-text prompt path", async () => {
     "Find concrete cases where a module owns multiple responsibilities.",
   );
   expect(received.plainText).toContain("report exactly 'No actionable findings'.");
+  expect(received.plainText).toContain(
+    "Mirror every `src/<path>.mjs` file with one matching `tests/<path>.test.mjs` file.",
+  );
+  expect(received.plainText).toContain(
+    "Do not suggest a test file without its matching source file.",
+  );
+  expect(received.plainText).toContain("`src/module/part1.mjs` with `tests/module/part1.test.mjs`");
+  expect(received.plainText).toContain("`src/module/part2.mjs` with `tests/module/part2.test.mjs`");
+  expect(received.plainText).toContain(
+    "Do not suggest flat `src/module-part1.mjs` and `src/module-part2.mjs` files.",
+  );
+  expect(received.plainText).toContain("Do not suggest flat `tests/module-part1.test.mjs`");
   expect(received).toMatchObject({
     usage: true,
     add: ["focus on changed files"],

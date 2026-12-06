@@ -1,14 +1,14 @@
-## Eliware Test requirements
+## Convention files
 
 Use only the Eliware Test convention files named before their contents.
 
-These files contain the shared rules for this repository.
+Use the supplied files as the source for convention findings.
 
 For @eliware/test, use the supplied specifications.
 
 If the required files are not supplied, set convention rules to unknown.
 
-Eliware Test is the authority for shared repository rules.
+Base convention findings only on supplied files.
 
 Examine all supplied proof.
 

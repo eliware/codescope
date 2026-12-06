@@ -6,16 +6,14 @@ directives:
       - Provide a structured, read-only CLI for focused reviews, suggestions, and token estimates.
       - State CLI behavior, inspection profiles, and support rules in these directives.
     donts:
-      - Do not define or enforce Eliware Test repository requirements.
-      - Do not define Operations, publication, deployment, or Test8 harness behavior.
+      - Do not invent convention requirements. Use only supplied files.
     children:
       - id: E-2020.0.0
         dos:
           - Use the current working directory as the inspection root.
           - Keep the reviewed repository read-only. Write only CodeScope's completed output.
           - >-
-            Inspection supplied context and report issues. Keep fixes and validation to repository
-            owners.
+            Inspect supplied context and report issues supported by the supplied material.
         donts:
           - >-
             Do not change repositories, apply fixes, commit, push, release, publish, deploy, or
@@ -187,7 +185,7 @@ directives:
           - Give each secret's location and turn or revocation guidance.
           - Do not classify ciphertext or encrypted key-wrapping metadata alone as usable secrets.
           - Redaction and AI detection do not provide complete protection.
-          - Keep repository owners responsible for sanitizing supplied material.
+          - Remove secrets and private data from supplied material before running CodeScope.
         donts:
           - Do not claim CodeScope is a sanitized-environment mode or a complete secret scanner.
           - Do not claim CodeScope makes secret-bearing source or test output safe.
@@ -277,19 +275,15 @@ directives:
       - id: E-2020.0.7
         dos:
           - >-
-            Keep CI, deployment, registry, Git, rollback, package, and other external command
-            state out of conclusions unless support is supplied.
+            Keep external command state out of conclusions unless supplied material supports it.
           - >-
             Keep provider internals, operating-system behavior, and child-process behavior
             outside the inspection contract when tests cover them.
           - >-
-            Keep function proposals, repository changes, automatic fixes, commits, pushes,
-            releases, publication, and deployment outside the inspection operation.
+            Keep automatic repository changes, commits, and pushes outside the inspection operation.
           - >-
             Keep the README, package data, source, tests, and release notes aligned with
             CodeScope behavior.
         donts:
           - Do not infer health or match for excluded systems from missing support.
-          - >-
-            Do not use CodeScope guidance to set repository rules, Operations,
-            publication, deployment, or Test8.
+          - Do not use inspection results as convention requirements.

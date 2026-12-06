@@ -76,7 +76,7 @@ P2 and P3 do not stop release.
 
 This inspection supports the release gate.
 
-Report issues that the owner can repair at a later inspection.
+Report actionable issues supported by supplied material.
 
 Use P0 for an active emergency, a usable secret in supplied data, or a supplied test failure.
 
