@@ -4,11 +4,7 @@
 
 ### Changed
 
-- Set the CodeScope package and directive versions to 19.0.0 and 19.0.
-- Update @eliware/common and @eliware/test to 19.0.0.
-- Update the OpenAI SDK to 7.74.0 and refresh the lockfile.
-- Apply the approved project description and keyword metadata.
-- Match the README description to the package metadata.
+- Clarify CodeScope's npm description and keywords.
 
 ## 17.0.0 — 2026-12-06
 
