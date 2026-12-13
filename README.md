@@ -2,7 +2,7 @@
 
 ## @eliware/codescope [![npm](https://img.shields.io/npm/v/@eliware/codescope)](https://www.npmjs.com/package/@eliware/codescope) [![License](https://img.shields.io/github/license/eliware/codescope)](https://github.com/eliware/codescope/blob/main/LICENSE) [![CI](https://github.com/eliware/codescope/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/codescope/actions/workflows/ci.yaml)
 
-A structured OpenAI CLI for focused codebase reviews, suggestions, and token estimates.
+OpenAI-based CLI for reviewing repository content, suggesting improvements, and estimating token use and cost.
 
 ## Table of Contents
 

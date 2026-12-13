@@ -1,19 +1,15 @@
 {
   "name": "@eliware/codescope",
-  "version": "17.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A structured OpenAI CLI for focused codebase reviews, suggestions, and token estimates.",
+  "description": "OpenAI-based CLI for reviewing repository content, suggesting improvements, and estimating token use and cost.",
   "keywords": [
-    "code-review",
-    "documentation",
-    "openai",
     "cli",
-    "architecture",
-    "security",
-    "testing",
-    "release-readiness",
-    "static-analysis",
-    "developer-tools"
+    "code-review",
+    "developer-tools",
+    "openai",
+    "repository-analysis",
+    "token-estimation"
   ],
   "private": false,
   "publishConfig": {
@@ -46,11 +42,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^17.0.0",
-    "openai": "^7.71.0"
+    "@eliware/common": "^19.0.0",
+    "openai": "^7.74.0"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
