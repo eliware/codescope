@@ -1,5 +1,4 @@
-version: "17.0"
-description: Local rules for supplied Eliware Test v17 semantic specifications in reviews.
+description: Local rules for supplied Eliware Test semantic specifications in reviews.
 testSpecifications:
   applicability: |
     For repositories other than `@eliware/test`, read only complete semantic files named in
