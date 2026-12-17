@@ -7,6 +7,10 @@
 - Update the OpenAI SDK and shared Eliware dependencies.
 - Scope glob and minimatch overrides to the test dependency.
 
+### Fixed
+
+- Exclude environment files such as `.env.json` and `.env.md` from model input.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed

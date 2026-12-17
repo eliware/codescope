@@ -14,6 +14,7 @@ The inventory lists other files by name and metadata.
 Text entries include line and byte counts.
 
 CodeScope lists `.env` and `.env.*` files without reading their contents.
+This includes files such as `.env.json` and `.env.md` in any directory.
 It reports their local Git status as tracked, untracked and ignored, untracked and not ignored, or unknown.
 It does not send matching `.gitignore` rules or environment-file contents to OpenAI.
 
