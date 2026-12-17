@@ -1,5 +1,5 @@
-version: "19.0"
-description: Normative v19 rules for the CodeScope CLI, profiles, and supplied support.
+version: "19.2"
+description: Normative rules for the CodeScope CLI, profiles, and supplied support.
 directives:
   - id: E-2020.0
     dos:
