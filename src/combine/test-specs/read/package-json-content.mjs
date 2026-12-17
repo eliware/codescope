@@ -1,6 +1,6 @@
 import { lstat, open } from "node:fs/promises";
 import path from "node:path";
-import { TextDecoder } from "node:util";
+import decodePackageJsonBytes from "../decode-package-json-bytes.mjs";
 import readFileFromHandle from "../../read-file/from-handle.mjs";
 import readHandleUpToLimit from "../../read-file/read-handle-up-to-limit.mjs";
 import normalizeInjectedPackageJson, {
@@ -49,10 +49,6 @@ async function readInspectedPackageJson(packagePath, inspectFile, openFile) {
   } catch {
     return { kind: "unavailable", reason: "package.json could not be read" };
   }
-}
-
-function decodePackageJsonBytes(bytes) {
-  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes);
 }
 
 function packageReadFailure(error) {

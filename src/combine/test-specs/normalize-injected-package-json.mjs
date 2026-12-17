@@ -1,4 +1,4 @@
-import { TextDecoder } from "node:util";
+import decodePackageJsonBytes from "./decode-package-json-bytes.mjs";
 
 export const MAX_PACKAGE_JSON_BYTES = 100_000;
 
@@ -22,10 +22,6 @@ function normalizeInjectedPackageJson(result) {
   )
     return { kind: "unavailable", reason: "package.json exceeds the 100000-byte read limit" };
   return { kind: "available", contents };
-}
-
-function decodePackageJsonBytes(bytes) {
-  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes);
 }
 
 export { normalizeInjectedPackageJson as default };
