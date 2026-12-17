@@ -1,5 +1,34 @@
 import combineAllFiles from "../../src/combine/all.mjs";
 
+test("lists environment files without reading their content", async () => {
+  const readFiles = [];
+  const result = await combineAllFiles("/repo", {
+    platform: "linux",
+    readDirectory: async (directory) =>
+      directory === "/repo"
+        ? [
+            { name: ".env.json", isFile: () => true },
+            { name: ".env.md", isFile: () => true },
+            { name: ".env.yaml", isFile: () => true },
+            { name: ".github", isDirectory: () => true },
+          ]
+        : [{ name: ".env", isFile: () => true }],
+    readFileContents: async (file) => {
+      readFiles.push(file);
+      return file.endsWith("package.json") ? "{}" : "PRIVATE";
+    },
+    readOtherFileContents: async (file) => {
+      readFiles.push(file);
+      return { data: "PRIVATE", truncated: false };
+    },
+    inspectFile: async () => ({ isSymbolicLink: () => false, isFile: () => true }),
+  });
+  expect(readFiles).toEqual(["/repo/package.json"]);
+  expect(result).not.toContain("PRIVATE");
+  expect(result).toContain(".env.json | environment file | content omitted");
+  expect(result).toContain(".github/.env | environment file | content omitted");
+});
+
 test("preserves the all-context section ordering", async () => {
   const names = [
     "package.json",

@@ -25,3 +25,16 @@ test("discovers files when no inventory is supplied", async () => {
     [],
   );
 });
+
+test("excludes environment files from supplied and discovered paths", async () => {
+  await expect(selectFiles("/repo", ".md", { files: ["guide.md", ".env.md"] })).resolves.toEqual([
+    "guide.md",
+  ]);
+  await expect(
+    selectFiles("/repo", ".md", {
+      platform: "linux",
+      readDirectory: async () =>
+        [".env.md", "guide.md"].map((name) => ({ name, isFile: () => true })),
+    }),
+  ).resolves.toEqual(["guide.md"]);
+});

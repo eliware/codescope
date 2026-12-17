@@ -1,4 +1,5 @@
 import isGeneratedArtifactPath from "../content-path.mjs";
+import isEnvironmentFile from "../inventory/environment-entry.mjs";
 
 const CONTENT_EXTENSIONS = [".json", ".yaml", ".yml", ".md", ".js", ".mjs", ".cjs", ".ts"];
 
@@ -9,7 +10,7 @@ function selectConfigFiles(inventory, platform = process.platform) {
     )
     .filter((relativePath) => {
       const normalized = relativePath.toLowerCase();
-      if (isGeneratedArtifactPath(relativePath)) return false;
+      if (isGeneratedArtifactPath(relativePath) || isEnvironmentFile(relativePath)) return false;
       const isCollectedElsewhere = CONTENT_EXTENSIONS.some((extension) =>
         normalized.endsWith(extension),
       );

@@ -1,11 +1,13 @@
 import isIncludedJson from "../json/policy.mjs";
 import isGeneratedArtifactPath from "../content-path.mjs";
+import isEnvironmentFile from "../inventory/environment-entry.mjs";
 
 const CODE_EXTENSIONS = [".js", ".mjs", ".cjs", ".ts"];
 
 export const MAX_OTHER_FILE_BYTES = 100_000;
 
 function isIncludedContent(relativePath) {
+  if (isEnvironmentFile(relativePath)) return false;
   const lower = relativePath.toLowerCase();
   if (isGeneratedArtifactPath(relativePath)) return false;
   if (lower === "release_notes.md" || lower.endsWith("/release_notes.md")) return false;
