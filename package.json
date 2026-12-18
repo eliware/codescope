@@ -1,6 +1,6 @@
 {
   "name": "@eliware/codescope",
-  "version": "19.2.0",
+  "version": "20.1.0",
   "type": "module",
   "description": "OpenAI-based CLI for reviewing repository content, suggesting improvements, and estimating token use and cost.",
   "keywords": [
@@ -42,11 +42,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^19.2.0",
+    "@eliware/common": "^20.1.0",
     "openai": "^7.77.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.2.0"
+    "@eliware/test": "^20.1.0"
   },
   "jest": {
     "testEnvironment": "node",

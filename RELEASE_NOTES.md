@@ -1,5 +1,12 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-16
+
+### Changed
+
+- Update the shared Eliware dependencies to 20.1.0.
+- Increase the default context limit to 3,500,000 characters.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed
