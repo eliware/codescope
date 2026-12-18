@@ -27,7 +27,7 @@ The inventory can be truncated when the context limit is reached.
 CodeScope skips symbolic links during file discovery.
 It skips `.git` and `node_modules` directories at every depth.
 It skips root `coverage` and `.nyc_output` directories.
-CodeScope rejects assembled context above 3,000,000 characters.
+CodeScope rejects assembled context above 3,500,000 characters.
 CodeScope reads no more than 100,000 bytes and 200 lines from each configuration file.
 
 For other repositories, CodeScope reads applicable semantic convention files from an adjacent `eliware/test` checkout.

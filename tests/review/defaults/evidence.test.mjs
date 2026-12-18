@@ -4,7 +4,7 @@ import createEvidenceDefaults from "../../../src/review/defaults/evidence.mjs";
 test("creates evidence defaults", () => {
   expect(createEvidenceDefaults()).toMatchObject({
     combine: expect.any(Function),
-    maxSourceChars: 3_000_000,
+    maxSourceChars: 3_500_000,
     inspectFile: expect.any(Function),
   });
 });
