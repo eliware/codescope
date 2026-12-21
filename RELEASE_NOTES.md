@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-21
+
+### Changed
+
+- Update the OpenAI SDK and shared Eliware dependencies.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
