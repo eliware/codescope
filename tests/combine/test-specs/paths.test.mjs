@@ -17,4 +17,10 @@ test("normalizes Test spec paths and resolves platform-specific targets", () => 
 
 test("rejects Test spec paths escaping the specs directory", () => {
   expect(() => resolveTestSpecPath("repo/specs", "../outside", "posix")).toThrow(/escapes/);
+  expect(() => resolveTestSpecPath("repo/specs", "/outside", "posix")).toThrow(/escapes/);
+  expect(() => resolveTestSpecPath("C:\\repo\\specs", "C:\\outside", "win32")).toThrow(/escapes/);
+  expect(() => resolveTestSpecPath("C:\\repo\\specs", "D:outside", "win32")).toThrow(/escapes/);
+  expect(() => resolveTestSpecPath("C:\\repo\\specs", "nested/D:outside", "win32")).toThrow(
+    /escapes/,
+  );
 });
