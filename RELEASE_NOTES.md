@@ -6,6 +6,10 @@
 
 - Update the OpenAI SDK and shared Eliware dependencies.
 
+### Fixed
+
+- Reject absolute paths when reading convention files.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
