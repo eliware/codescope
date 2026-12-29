@@ -1,6 +1,6 @@
 ## Convention files
 
-Use only the Eliware Test convention files named before their contents.
+Use only the eliware/test convention files named before their contents.
 
 Use the supplied files as the source for convention findings.
 
@@ -16,7 +16,7 @@ Report each separate, actionable issue.
 
 Set missing information to unknown.
 
-Follow documented intent and exact CodeScope ignore comments.
+Follow documented intent and exact codescope ignore comments.
 
 Use P2 or P3 for ordinary quality issues.
 

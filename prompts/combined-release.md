@@ -1,6 +1,6 @@
 Examine the supplied repository for this release.
 
-Use the supplied code, tests, specifications, docs, file inventory, and Eliware Test conventions.
+Use the supplied code, tests, specifications, docs, file inventory, and eliware/test conventions.
 
 Set information to unknown when this request does not supply it.
 
@@ -66,7 +66,7 @@ Do not lower the proof standard to increase the issue count.
 
 Do not return a sample or add issues to fill a category.
 
-Put shared Eliware Test issues in conventions.
+Put shared eliware/test issues in conventions.
 
 Put code defects in the matching category.
 
@@ -100,7 +100,7 @@ Only P0 and P1 stop release.
 
 Do not infer CI, release, registry, or other outside results.
 
-Do not report provider response content or structure as a CodeScope defect.
+Do not report provider response content or structure as a codescope defect.
 
 Do not report a known issue as new.
 

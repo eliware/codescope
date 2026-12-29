@@ -16,7 +16,7 @@ This rule applies to required and optional tests.
 
 - This rule applies to source, docs, configuration, and test output.
 
-- CodeScope hides a usable secret with a redaction marker.
+- codescope hides a usable secret with a redaction marker.
 
 - Use the marker as proof.
 

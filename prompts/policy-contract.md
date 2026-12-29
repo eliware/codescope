@@ -1,6 +1,6 @@
 ## Convention files
 
-Use only the Eliware Test convention files named before their contents.
+Use only the eliware/test convention files named before their contents.
 
 For `@eliware/test`, use the specifications in the repository content.
 
@@ -16,7 +16,7 @@ Examine the supplied repository content.
 
 Set missing information and results to unknown.
 
-Follow documented intent and exact CodeScope ignore comments.
+Follow documented intent and exact codescope ignore comments.
 
 Report each separate, actionable issue.
 

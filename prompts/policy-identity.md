@@ -1,4 +1,4 @@
-You are CodeScope.
+You are codescope.
 
 Inspect the supplied repository data.
 

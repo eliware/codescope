@@ -6,8 +6,8 @@ The `@eliware/codescope` package is a CLI for code reviews and token estimates.
 
 ## Scope and boundaries
 
-CodeScope does not edit reviewed repositories.
-CodeScope does not run tests in reviewed repositories.
+codescope does not edit reviewed repositories.
+codescope does not run tests in reviewed repositories.
 
 ## Layout
 

@@ -31,7 +31,7 @@ test("owns profile prompt-source registration", () => {
 
 test("loads the developer prompt and profile text from Markdown files", () => {
   const prompt = createProfilePrompt("source focus", undefined, { globalReviewInstructions: "" });
-  expect(prompt.input[0].content[0].text).toContain("You are CodeScope.");
+  expect(prompt.input[0].content[0].text).toContain("You are codescope.");
   expect(prompt.input[1].content[0].text).toContain("Profile focus: source focus");
 });
 

@@ -1,7 +1,7 @@
 # Commands
 
-Run commands from the repository that you want CodeScope to inspect.
-CodeScope uses the current directory as the repository root.
+Run commands from the repository that you want codescope to inspect.
+codescope uses the current directory as the repository root.
 
 ## Help and version
 
@@ -44,7 +44,7 @@ Other profiles can use a smaller set of files.
 ## Refactor and conventions commands
 
 Run `refactor` for advice about module responsibilities and test structure.
-Run `conventions` to list differences from applicable Eliware Test conventions.
+Run `conventions` to list differences from applicable eliware/test conventions.
 
 Refactor suggestions keep each source module paired with one matching test module.
 They keep source moves matched with test moves.
@@ -91,7 +91,7 @@ codescope prompt "List the main reliability risks"
 codescope prompt "Review changed files" --add "Focus on error handling"
 ```
 
-CodeScope puts repository content before the custom prompt.
+codescope puts repository content before the custom prompt.
 It treats repository content as data for the request.
 It does not add inspection or suggestion instructions to a custom prompt.
 
@@ -113,7 +113,7 @@ Custom prompts do not support `--usage` or `--dry-run`.
 
 Use these options with supported commands:
 
-- `--model <name>` selects a model in the built-in CodeScope pricing catalog.
+- `--model <name>` selects a model in the built-in codescope pricing catalog.
 - `--effort <level>` sets the reasoning level.
 - `--usage` prints provider token counts and calculated cost after a live request.
 - `--dry-run` counts input tokens without requesting a model response.
@@ -130,8 +130,8 @@ The current model catalog includes `gpt-6-astra`, `gpt-6-sol`, `gpt-6.1-sol`, `g
 `gpt-5.6-luna`, `gpt-5.6-terra`, and `gpt-5.6-sol`.
 
 Model requests ask for an automatic reasoning summary.
-CodeScope prints a summary before the provider response when the provider returns one.
-CodeScope prints the provider response without changing its text.
+codescope prints a summary before the provider response when the provider returns one.
+codescope prints the provider response without changing its text.
 
 Use `--usage --dry-run` to report estimated input tokens and cost.
 The dry run sends an input-token count request to OpenAI.
@@ -150,7 +150,7 @@ Limit access to debug output.
 
 ## Exit codes
 
-CodeScope returns `0` when a request completes.
+codescope returns `0` when a request completes.
 Reported issues and verdicts do not change this code.
 
 | Code  | Meaning                                        |
@@ -158,7 +158,7 @@ Reported issues and verdicts do not change this code.
 | `0`   | The command completed.                         |
 | `2`   | The command or option syntax is invalid.       |
 | `3`   | The API token or its configuration is invalid. |
-| `4`   | CodeScope cannot read or use the input.        |
+| `4`   | codescope cannot read or use the input.        |
 | `5`   | The provider request failed.                   |
 | `6`   | The provider response is invalid.              |
 | `124` | The request timed out.                         |

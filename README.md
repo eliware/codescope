@@ -23,8 +23,8 @@ OpenAI-based CLI for reviewing repository content, suggesting improvements, and 
 
 ## Features
 
-CodeScope reviews repository content, reports issues, suggests improvements, and estimates token use and cost.
-CodeScope does not change a reviewed repository or run its tests.
+codescope reviews repository content, reports issues, suggests improvements, and estimates token use and cost.
+codescope does not change a reviewed repository or run its tests.
 See the [documentation index](docs/README.md) for user guides.
 See [specifications](specs/README.md) for repository rules.
 
@@ -35,7 +35,7 @@ Create an OpenAI API token.
 
 ## Setup
 
-Install CodeScope as a global command.
+Install codescope as a global command.
 
 ```text
 npm install -g @eliware/codescope
@@ -45,11 +45,11 @@ The command entrypoint is `bin/codescope.mjs`.
 The package export is `src/cli/main.mjs`.
 The package files include `src/`, `docs/`, `README.md`, `AGENTS.md`, `LICENSE`, `RELEASE_NOTES.md`, `bin/`, `specs/`, and `prompts/`.
 
-Read the [setup guide](docs/quick-start.md) to install and run CodeScope.
+Read the [setup guide](docs/quick-start.md) to install and run codescope.
 
 ## Usage
 
-Run CodeScope from the repository that you want to inspect.
+Run codescope from the repository that you want to inspect.
 
 ```text
 codescope all
@@ -67,7 +67,7 @@ Read [AGENTS.md](AGENTS.md) for repository instructions.
 
 ## Testing
 
-Run `npm test` to validate CodeScope.
+Run `npm test` to validate codescope.
 
 ## Troubleshooting
 
@@ -75,8 +75,8 @@ Read the [troubleshooting guide](docs/troubleshooting.md) for help with common e
 
 ## Security
 
-CodeScope sends selected repository content to OpenAI.
-Remove secrets and private data from that content before you run CodeScope.
+codescope sends selected repository content to OpenAI.
+Remove secrets and private data from that content before you run codescope.
 Read [Context and data](docs/context-and-data.md) for request and data details.
 
 ## Configuration
@@ -90,7 +90,7 @@ Use the `all` profile to request findings across the supplied repository content
 Use `review <profile>` to request a focused inspection.
 Use `suggest <profile>` to request improvement ideas.
 Use `refactor` to request refactoring guidance.
-Use `conventions` to find differences from applicable Eliware Test conventions.
+Use `conventions` to find differences from applicable eliware/test conventions.
 Use `prompt <text>` to send a custom request with the `all` repository context.
 
 ```text
@@ -124,7 +124,7 @@ Read the [command guide](docs/commands.md) for profile names, option rules, and 
 
 ## Exit codes
 
-CodeScope returns `0` when a request completes.
+codescope returns `0` when a request completes.
 Reported issues and verdicts do not change this code.
 
 | Code  | Meaning                                        |
@@ -132,7 +132,7 @@ Reported issues and verdicts do not change this code.
 | `0`   | The command completed.                         |
 | `2`   | The command or option syntax is invalid.       |
 | `3`   | The API token or its configuration is invalid. |
-| `4`   | CodeScope cannot read or use the input.        |
+| `4`   | codescope cannot read or use the input.        |
 | `5`   | The provider request failed.                   |
 | `6`   | The provider response is invalid.              |
 | `124` | The request timed out.                         |
@@ -158,4 +158,4 @@ For help, questions, or to chat with the author and community, visit:
 
 ## License
 
-[MIT © Eliware](LICENSE)
+[MIT © eliware](LICENSE)

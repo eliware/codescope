@@ -1,4 +1,4 @@
-CodeScope does not run tests or send test results to the API.
+codescope does not run tests or send test results to the API.
 
 Read all supplied source files.
 

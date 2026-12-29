@@ -1,4 +1,4 @@
-Examine all supplied code, tests, docs, configuration, metadata, JSON, and file names against Eliware Test rules.
+Examine all supplied code, tests, docs, configuration, metadata, JSON, and file names against eliware/test rules.
 
 Check format and meaning.
 

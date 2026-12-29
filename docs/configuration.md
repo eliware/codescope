@@ -5,9 +5,8 @@
 Set `OPENAI_API_TOKEN` in the process environment or in `~/.codescope`.
 Keep the token outside the repository.
 
-CodeScope uses a nonblank process value first.
-If that value is blank or missing, CodeScope reads the token file.
-On Windows, the token file path is `%USERPROFILE%\.codescope`.
+codescope uses a nonblank process value first.
+If that value is blank or missing, codescope reads the token file.
 
 The token file must contain an `OPENAI_API_TOKEN` assignment.
 
@@ -20,13 +19,13 @@ It ignores unrelated lines.
 It rejects malformed token assignments and malformed quoted values.
 
 The token file must be a regular file, not a symbolic link.
-CodeScope reads at most 100,000 bytes from that file.
-Do not edit the file while CodeScope reads it.
-CodeScope sends only `OPENAI_API_TOKEN` as a credential.
+codescope reads at most 100,000 bytes from that file.
+Do not edit the file while codescope reads it.
+codescope sends only `OPENAI_API_TOKEN` as a credential.
 
 ## Command values
 
-Use `--model` to select a model from the built-in CodeScope pricing catalog.
+Use `--model` to select a model from the built-in codescope pricing catalog.
 Use `--effort` to set the reasoning level.
 The default model is `gpt-6-luna`.
 The default reasoning level is `none`.
