@@ -10,6 +10,10 @@
 - Keep NAS deployment on pushes and use notification-only version tag events.
 - Use lowercase eliware project names in reader-facing prose.
 
+### Fixed
+
+- Apply custom prompt additions to the final user request.
+
 ## 24.0.0 — 2026-12-21
 
 ### Changed
