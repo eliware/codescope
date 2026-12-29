@@ -11,11 +11,13 @@ function prepareReviewRequest(
 ) {
   const request = prepareRequest(prompt, combined);
   if (model) request.model = model;
+  if (plainText !== undefined && additions.length)
+    plainText = `${plainText}\n\n${additions.join("\n")}`;
   const prepared =
     plainText !== undefined
       ? preparePlainTextRequest(request, plainText, combined, webSearch)
       : request;
-  if (!additions.length) return prepared;
+  if (!additions.length || plainText !== undefined) return prepared;
   const next = structuredClone(prepared);
   const message = next.input.filter((item) => item.role === "user").at(-1);
   const content = message?.content?.find((part) => part.type === "input_text");

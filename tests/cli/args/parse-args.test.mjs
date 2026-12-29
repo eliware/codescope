@@ -78,6 +78,14 @@ test("parses a command with options on both sides of its name", () => {
   });
 });
 
+test("applies a leading scalar option to a custom prompt", () => {
+  expect(parseArgs(["--effort=low", "prompt", "Explain risks"])).toMatchObject({
+    command: "prompt",
+    promptText: "Explain risks",
+    effort: "low",
+  });
+});
+
 test("accepts additions before bare help without applying them", () => {
   expect(parseArgs(["--add", "note"])).toMatchObject({
     command: "help",

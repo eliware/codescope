@@ -29,6 +29,19 @@ test("appends additions in order to the final user message", () => {
   );
 });
 
+test("appends additions to custom prompt text", () => {
+  const prompt = {
+    input: [
+      { role: "developer", content: [{ type: "input_text", text: "<combine-mjs here>" }] },
+      { role: "user", content: [{ type: "input_text", text: "Review this." }] },
+    ],
+  };
+  const request = prepareReviewRequest(prompt, "source", undefined, "Summarize risks", [
+    "Be brief",
+  ]);
+  expect(request.input.at(-1).content[0].text).toMatch(/Summarize risks[\s\S]*Be brief$/u);
+});
+
 test("rejects additions when the final user message has no text content", () => {
   const prompt = {
     input: [
